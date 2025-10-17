@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Heredar vista de formulario de Orden de Venta -->
+    <record id="view_order_form_inherit_proyecto_manufactura" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.proyecto.manufactura</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Agregar smart buttons -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <!-- Smart button: Ver Proyecto -->
+                <button name="action_view_project" type="object"
+                        class="oe_stat_button" icon="fa-folder-open"
+                        invisible="not project_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Ver</span>
+                        <span class="o_stat_text">Proyecto</span>
+                    </div>
+                </button>
+
+                <!-- Smart button: Ver Versiones -->
+                <button name="action_view_versions" type="object"
+                        class="oe_stat_button" icon="fa-history"
+                        invisible="not parent_version_id and version_count == 0">
+                    <field name="version_count" widget="statinfo" string="Versiones"/>
+                </button>
+            </xpath>
+
+            <!-- Botón para crear nueva versión (en header) -->
+            <xpath expr="//header" position="inside">
+                <button name="action_create_new_version"
+                        string="📝 Nueva Versión"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state not in ('draft', 'sent') or project_id"/>
+            </xpath>
+
+            <!-- Agregar campos invisibles y de versión -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="has_lines_with_components" invisible="1"/>
+                <field name="project_id" invisible="1"/>
+                <field name="version_number" invisible="1"/>
+                <field name="version_count" invisible="1"/>
+                <field name="parent_version_id" invisible="1"/>
+                <field name="is_latest_version" invisible="1"/>
+            </xpath>
+
+            <!-- Agregar notebook con detalle de componentes -->
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="📊 Detalle de Componentes"
+                      name="components_detail"
+                      invisible="not has_lines_with_components">
+
+                    <div class="row mt-3 mb-3">
+                        <div class="col-12 text-right">
+                            <button name="action_export_components_excel"
+                                    string="📥 Exportar a Excel"
+                                    type="object"
+                                    class="btn-primary"/>
+                        </div>
+                    </div>
+
+                    <field name="components_detail_html"
+                           nolabel="1"
+                           widget="html"/>
+                </page>
+
+                <!-- Página de Historial de Versiones -->
+                <page string="📜 Historial de Versiones"
+                      name="version_history"
+                      invisible="version_count == 0">
+
+                    <field name="all_version_ids" invisible="1"/>
+
+                    <div class="alert alert-info" role="alert" invisible="version_count > 0">
+                        <i class="fa fa-info-circle"/> Esta es la versión original. No hay otras versiones.
+                    </div>
+
+                    <group>
+                        <group string="Información de esta Versión">
+                            <field name="version_number" readonly="1"/>
+                            <field name="parent_version_id" readonly="1" invisible="not parent_version_id"/>
+                            <field name="is_latest_version" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <separator string="Historial de Cambios" invisible="not version_notes"/>
+                    <field name="version_notes" nolabel="1" widget="html" invisible="not version_notes"/>
+
+                    <separator string="Todas las Versiones Relacionadas" invisible="version_count == 0"/>
+                    <field name="all_version_ids" nolabel="1" invisible="version_count == 0">
+                        <tree decoration-muted="state == 'cancel'" decoration-success="is_latest_version">
+                            <field name="name"/>
+                            <field name="version_number"/>
+                            <field name="create_date"/>
+                            <field name="partner_id"/>
+                            <field name="amount_total" sum="Total"/>
+                            <field name="state" widget="badge"/>
+                            <field name="is_latest_version" widget="boolean"/>
+                        </tree>
+                    </field>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

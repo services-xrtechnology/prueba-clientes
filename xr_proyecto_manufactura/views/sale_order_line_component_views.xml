@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista Tree de Componentes -->
+    <record id="view_sale_order_line_component_tree" model="ir.ui.view">
+        <field name="name">sale.order.line.component.tree</field>
+        <field name="model">sale.order.line.component</field>
+        <field name="arch" type="xml">
+            <tree string="Componentes">
+                <field name="sequence" widget="handle"/>
+                <field name="product_id"/>
+                <field name="bom_id" optional="show"/>
+                <field name="quantity"/>
+                <field name="uom_id"/>
+                <field name="total_cost_usd" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista Form de Componentes -->
+    <record id="view_sale_order_line_component_form" model="ir.ui.view">
+        <field name="name">sale.order.line.component.form</field>
+        <field name="model">sale.order.line.component</field>
+        <field name="arch" type="xml">
+            <form string="Componente">
+                <sheet>
+                    <group>
+                        <group string="Información General">
+                            <field name="order_line_id" readonly="1"/>
+                            <field name="product_id"/>
+                            <field name="bom_id" readonly="1"/>
+                            <field name="quantity"/>
+                            <field name="uom_id" readonly="1"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group string="Tasa de Cambio">
+                            <field name="currency_rate"/>
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="order_currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Costos">
+                            <group>
+                                <group string="En DOP">
+                                    <field name="total_cost_dop" readonly="1"/>
+                                </group>
+                                <group string="En USD">
+                                    <field name="total_cost_usd" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Explosión de BoM" invisible="not materials_detail">
+                            <field name="materials_detail" readonly="1" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción para ver componentes -->
+    <record id="action_sale_order_line_component" model="ir.actions.act_window">
+        <field name="name">Componentes</field>
+        <field name="res_model">sale.order.line.component</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

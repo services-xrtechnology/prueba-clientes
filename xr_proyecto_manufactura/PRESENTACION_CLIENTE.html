@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Proyectos de Manufactura - ESCAR/ESMIRCA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            color: #ecf0f1;
+        }
+
+        .header .client {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #3498db;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #34495e;
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .feature {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+        }
+
+        .feature h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .feature-list li {
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .benefit {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+        }
+
+        .benefit h4 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        .workflow {
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .workflow-number {
+            background: #3498db;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .footer .company {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            text-align: center;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🚀 Sistema de Gestión de Proyectos de Manufactura</h1>
+        <div class="subtitle">Módulo XR Proyecto Manufactura - Odoo 17</div>
+        <div class="client">Cliente: ESCAR / ESMIRCA</div>
+        <div style="margin-top: 15px; font-size: 16px;">Desarrollado por: <span style="color: #3498db;">DOONET</span></div>
+    </div>
+
+    <!-- INTRODUCCIÓN -->
+    <div class="section">
+        <h2>📋 Resumen Ejecutivo</h2>
+        <p style="font-size: 18px; line-height: 1.8; color: #555;">
+            Este sistema integral transforma la gestión de proyectos de manufactura customizada,
+            centralizando todas las operaciones desde la cotización hasta la entrega final.
+            <strong>Cada orden de venta se convierte automáticamente en un proyecto completo</strong>
+            con trazabilidad total de costos, inventario y operaciones.
+        </p>
+
+        <div class="benefit">
+            <h4>🎯 Beneficio Principal</h4>
+            <p><strong>Visibilidad en Tiempo Real:</strong> Saber en cualquier momento cuánto se ha gastado,
+            qué se ha fabricado, qué falta entregar y si el proyecto es rentable.</p>
+        </div>
+    </div>
+
+    <!-- FASE 1: COTIZADOR -->
+    <div class="section">
+        <h2>💰 FASE 1: Cotizador Inteligente</h2>
+
+        <div class="feature">
+            <h4>Componentes Anidados Recursivos</h4>
+            <ul class="feature-list">
+                <li>Cotiza productos con múltiples niveles de componentes</li>
+                <li>Cada componente puede tener sub-componentes ilimitadamente</li>
+                <li>Gestión visual jerárquica en HTML</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>Cálculo Automático de Costos</h4>
+            <ul class="feature-list">
+                <li>Costos desde Listas de Materiales (BoM)</li>
+                <li>Conversión automática DOP → USD</li>
+                <li>Gestión de márgenes de utilidad (global y por línea)</li>
+                <li>Precio de venta calculado automáticamente</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>Imágenes en Cotización</h4>
+            <ul class="feature-list">
+                <li>Hasta 2 fotos por línea de venta</li>
+                <li>Columnas opcionales activables</li>
+                <li>Aparecen automáticamente en cotización PDF</li>
+            </ul>
+        </div>
+
+        <div class="benefit">
+            <h4>💡 Beneficio</h4>
+            <p>Cotizaciones precisas basadas en costos reales, no en estimaciones.
+            El vendedor sabe exactamente su margen antes de enviar la cotización.</p>
+        </div>
+    </div>
+
+    <!-- FASE 2: HUB DE PROYECTO -->
+    <div class="section">
+        <h2>🎯 FASE 2: Hub Central del Proyecto</h2>
+
+        <h3>Creación Automática al Confirmar Orden</h3>
+        <div class="workflow">
+            <div class="workflow-step">
+                <div class="workflow-number">1</div>
+                <div>Usuario confirma orden de venta</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">2</div>
+                <div>Sistema crea automáticamente:
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li><strong>Proyecto</strong> con código único (PROY-0001, PROY-0002...)</li>
+                        <li><strong>Cuenta Analítica</strong> para tracking financiero</li>
+                        <li><strong>Ubicación de Almacén</strong> dedicada (WH/Existencias/PROY-0001)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">3</div>
+                <div>Todo queda vinculado automáticamente</div>
+            </div>
+        </div>
+
+        <div class="feature">
+            <h4>📊 Dashboard Ejecutivo</h4>
+            <ul class="feature-list">
+                <li>Primera pestaña: Resumen financiero visual</li>
+                <li>Monto total, pagos recibidos, pendiente de cobro</li>
+                <li>Contadores de operaciones (compras, manufactura, facturas)</li>
+                <li>Información de configuración del proyecto</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>📁 Notebooks Organizados</h4>
+            <ul class="feature-list">
+                <li><strong>Inventario:</strong> Entradas, Salidas, Transferencias (separadas)</li>
+                <li><strong>Pagos:</strong> A proveedores y de clientes (separados)</li>
+                <li><strong>Facturas:</strong> Cliente y proveedor (separadas)</li>
+                <li><strong>Manufactura:</strong> Órdenes de producción</li>
+                <li><strong>Compras:</strong> Órdenes de compra</li>
+                <li><strong>Notas:</strong> Documentación</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>🔘 Smart Buttons</h4>
+            <ul class="feature-list">
+                <li>Acceso rápido a: Ventas, Compras, Inventario, Manufactura, Facturas, Pagos</li>
+                <li>Contadores en tiempo real</li>
+            </ul>
+        </div>
+
+        <div class="benefit">
+            <h4>💡 Beneficio</h4>
+            <p>Un solo lugar para ver TODO lo relacionado con el proyecto.
+            No más buscar información en correos o Excel.</p>
+        </div>
+    </div>
+
+    <!-- TRAZABILIDAD -->
+    <div class="section">
+        <h2>🔍 Trazabilidad Completa</h2>
+
+        <div class="feature">
+            <h4>Campo project_id en TODOS los modelos</h4>
+            <ul class="feature-list">
+                <li><strong>Inventario:</strong> stock.picking, stock.move, stock.move.line, stock.quant, stock.valuation.layer</li>
+                <li><strong>Contabilidad:</strong> account.move, account.move.line, account.payment</li>
+                <li><strong>Compras:</strong> purchase.order, purchase.order.line</li>
+                <li><strong>Manufactura:</strong> mrp.production, mrp.workorder</li>
+                <li><strong>Ventas:</strong> sale.order, sale.order.line</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>🔒 Validaciones de Seguridad</h4>
+            <ul class="feature-list">
+                <li>No se puede mover material de ubicación de proyecto sin asignar ese proyecto</li>
+                <li>No se puede usar material del PROY-0001 para el PROY-0002</li>
+                <li>Mensajes claros indicando qué proyecto es dueño del material</li>
+                <li>Empleado que recibe obligatorio en salidas internas</li>
+            </ul>
+        </div>
+
+        <div class="benefit">
+            <h4>💡 Beneficio</h4>
+            <p>Protección total contra mezcla de materiales entre proyectos.
+            Cada proyecto es una isla con sus propios recursos.</p>
+        </div>
+    </div>
+
+    <!-- COMPRAS -->
+    <div class="section">
+        <h2>🛒 Gestión de Compras Inteligente</h2>
+
+        <div class="workflow">
+            <div class="workflow-step">
+                <div class="workflow-number">1</div>
+                <div><strong>Crear Requisición</strong> desde proyecto → OC vacía con proyecto asignado</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">2</div>
+                <div><strong>Cargar Materiales</strong> → Wizard de explosión de BoM muestra qué comprar</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">3</div>
+                <div><strong>Seleccionar</strong> materiales y proveedores → Agrega líneas a la OC</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">4</div>
+                <div><strong>Confirmar OC</strong> → Recepción automática a ubicación del proyecto</div>
+            </div>
+        </div>
+
+        <div class="feature">
+            <h4>📤 Wizard de Explosión de Materiales</h4>
+            <ul class="feature-list">
+                <li>Calcula automáticamente qué materiales se necesitan</li>
+                <li>Muestra stock disponible (general y del proyecto)</li>
+                <li>Sugiere cantidad a comprar = Necesario - Disponible</li>
+                <li>Pre-selecciona proveedores preferidos</li>
+                <li>Muestra último precio de compra</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>⚙️ Configuración Automática</h4>
+            <ul class="feature-list">
+                <li>Proveedor por defecto configurable (alerta si no se cambia)</li>
+                <li>Ubicación destino = Ubicación del proyecto (automático)</li>
+                <li>Cuenta analítica asignada automáticamente</li>
+                <li>Costos se registran en proyecto en tiempo real</li>
+            </ul>
+        </div>
+
+        <div class="benefit">
+            <h4>💡 Beneficio</h4>
+            <p>Cero cálculos manuales. El sistema sabe qué necesitas y qué tienes.
+            Materiales llegan directo a la ubicación del proyecto, protegidos.</p>
+        </div>
+    </div>
+
+    <!-- MANUFACTURA -->
+    <div class="section">
+        <h2>🏭 Manufactura Vinculada a Proyecto</h2>
+
+        <div class="feature">
+            <h4>2 Modos de Fabricación</h4>
+            <p><strong>Modo 1: Productos de la Orden de Venta</strong></p>
+            <ul class="feature-list">
+                <li>Para productos customizados SIN BoM</li>
+                <li>Usa componentes definidos en la cotización</li>
+                <li>Explosión automática de materiales</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Modo 2: Otros Productos</strong></p>
+            <ul class="feature-list">
+                <li>Para productos con BoM configurada</li>
+                <li>Flujo tradicional de manufactura</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>📦 Configuración: 2 Pasos (Pick Before Manufacturing)</h4>
+            <ul class="feature-list">
+                <li><strong>Paso 1:</strong> Encargado valida recolección de materiales</li>
+                <li>Materiales salen de ubicación del proyecto</li>
+                <li>Campo "Empleado que recibe" disponible</li>
+                <li><strong>Paso 2:</strong> Taller fabrica y valida producción</li>
+                <li>Productos terminados vuelven a ubicación del proyecto</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>💰 Costos Automáticos</h4>
+            <ul class="feature-list">
+                <li>Valorización de inventario automática</li>
+                <li>Asientos contables con cuenta analítica del proyecto</li>
+                <li>Tracking de materiales consumidos y productos creados</li>
+            </ul>
+        </div>
+
+        <div class="benefit">
+            <h4>💡 Beneficio</h4>
+            <p>Control total del proceso productivo. Encargado de inventario involucrado.
+            Costos se registran automáticamente en el proyecto.</p>
+        </div>
+    </div>
+
+    <!-- INVENTARIO -->
+    <div class="section">
+        <h2>📦 Gestión de Inventario</h2>
+
+        <div class="feature">
+            <h4>Wizard de Operaciones desde Proyecto</h4>
+            <ul class="feature-list">
+                <li><strong>Salida de Inventario:</strong> Crear entrega a cliente</li>
+                <li><strong>Transferencia Interna:</strong> Mover material entre ubicaciones</li>
+                <li>Proyecto y ubicaciones pre-configurados</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>Ubicación Dedicada por Proyecto</h4>
+            <ul class="feature-list">
+                <li>Cada proyecto tiene su propia ubicación física</li>
+                <li>Nomenclatura: PROY-0001 - S00001 - Cliente</li>
+                <li>Segregación total de materiales entre proyectos</li>
+            </ul>
+        </div>
+
+        <div class="benefit">
+            <h4>💡 Beneficio</h4>
+            <p>No más "préstamos" de materiales entre proyectos.
+            Cada proyecto tiene su inventario protegido.</p>
+        </div>
+    </div>
+
+    <!-- FACTURACIÓN -->
+    <div class="section">
+        <h2>🧾 Facturación y Contabilidad</h2>
+
+        <div class="feature">
+            <h4>Herencia Automática de Proyecto</h4>
+            <ul class="feature-list">
+                <li>Facturas creadas desde orden de venta heredan el proyecto</li>
+                <li>Campo proyecto visible en facturas cliente y proveedor</li>
+                <li>Propagación automática a todas las líneas (apuntes contables)</li>
+                <li>Cuenta analítica asignada automáticamente</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h4>Wizard de Facturación Simplificado</h4>
+            <ul class="feature-list">
+                <li>Sin opciones de anticipo (solo factura normal)</li>
+                <li>Proceso más rápido y simple</li>
+            </ul>
+        </div>
+
+        <div class="benefit">
+            <h4>💡 Beneficio</h4>
+            <p>Todos los ingresos y gastos del proyecto quedan registrados automáticamente
+            en la cuenta analítica para reportes financieros precisos.</p>
+        </div>
+    </div>
+
+    <!-- CARACTERÍSTICAS TÉCNICAS -->
+    <div class="section">
+        <h2>⚙️ Características Técnicas</h2>
+
+        <div class="tech-stack">
+            <div class="tech-item">
+                <h4>🔢 Secuencias Automáticas</h4>
+                <p>PROY-0001, PROY-0002...</p>
+            </div>
+            <div class="tech-item">
+                <h4>🔗 Vinculación Bidireccional</h4>
+                <p>Proyecto ↔ Orden ↔ Factura</p>
+            </div>
+            <div class="tech-item">
+                <h4>📊 Cuenta Analítica</h4>
+                <p>Tracking financiero completo</p>
+            </div>
+            <div class="tech-item">
+                <h4>🏢 Multi-empresa</h4>
+                <p>Compatible y configurado</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <h4>Configuración en Compañía</h4>
+            <ul class="feature-list">
+                <li>Almacén para proyectos</li>
+                <li>Plan analítico para cuentas</li>
+                <li>Proveedor por defecto para requisiciones</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- FLUJO COMPLETO -->
+    <div class="section">
+        <h2>🔄 Flujo Completo de un Proyecto</h2>
+
+        <div class="workflow">
+            <div class="workflow-step">
+                <div class="workflow-number">1</div>
+                <div><strong>COTIZAR:</strong> Vendedor crea cotización con componentes y márgenes</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">2</div>
+                <div><strong>CONFIRMAR:</strong> Se crea proyecto automático (PROY-XXXX) con ubicación y cuenta analítica</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">3</div>
+                <div><strong>COMPRAR:</strong> Explosión de materiales → Requisición → Recepción a ubicación del proyecto</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">4</div>
+                <div><strong>FABRICAR:</strong> Recolección de materiales → Producción → Productos terminados al proyecto</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">5</div>
+                <div><strong>ENTREGAR:</strong> Salida de inventario → Cliente</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">6</div>
+                <div><strong>FACTURAR:</strong> Factura automática con proyecto → Cuenta analítica</div>
+            </div>
+            <div class="workflow-step">
+                <div class="workflow-number">7</div>
+                <div><strong>ANALIZAR:</strong> Dashboard ejecutivo muestra rentabilidad en tiempo real</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BENEFICIOS FINALES -->
+    <div class="section">
+        <h2>🎯 Beneficios Clave para ESCAR/ESMIRCA</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+
+            <div class="benefit">
+                <h4>💰 Financiero</h4>
+                <p>Conocimiento en tiempo real de costos y rentabilidad de cada proyecto.
+                Decisiones informadas sobre qué proyectos aceptar.</p>
+            </div>
+
+            <div class="benefit">
+                <h4>⚡ Operacional</h4>
+                <p>Eficiencia dramáticamente mejorada. No más búsqueda de información.
+                Todo centralizado y accesible.</p>
+            </div>
+
+            <div class="benefit">
+                <h4>🎯 Control</h4>
+                <p>Segregación física de materiales por proyecto.
+                Validaciones que previenen errores costosos.</p>
+            </div>
+
+            <div class="benefit">
+                <h4>📈 Escalabilidad</h4>
+                <p>Capacidad de gestionar 10x más proyectos simultáneamente
+                sin caos operativo.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MÉTRICAS -->
+    <div class="section">
+        <h2>📊 Lo que el Sistema Ha Logrado</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center;">
+            <div style="background: #e8f5e9; padding: 20px; border-radius: 8px;">
+                <div style="font-size: 48px; color: #27ae60; font-weight: bold;">13</div>
+                <div style="color: #666;">Modelos Extendidos</div>
+            </div>
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 8px;">
+                <div style="font-size: 48px; color: #2196f3; font-weight: bold;">20+</div>
+                <div style="color: #666;">Vistas Personalizadas</div>
+            </div>
+            <div style="background: #fff3e0; padding: 20px; border-radius: 8px;">
+                <div style="font-size: 48px; color: #ff9800; font-weight: bold;">6</div>
+                <div style="color: #666;">Wizards Inteligentes</div>
+            </div>
+            <div style="background: #f3e5f5; padding: 20px; border-radius: 8px;">
+                <div style="font-size: 48px; color: #9c27b0; font-weight: bold;">100%</div>
+                <div style="color: #666;">Trazabilidad</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="company">DOONET</div>
+        <div style="font-size: 16px; margin-bottom: 10px;">Soluciones Empresariales con Odoo</div>
+        <div style="color: #95a5a6; font-size: 14px;">
+            Sistema de Gestión de Proyectos de Manufactura<br/>
+            Módulo: xr_proyecto_manufactura v2.0.0<br/>
+            Odoo 17 Enterprise
+        </div>
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+            <strong>Cliente:</strong> ESCAR / ESMIRCA<br/>
+            <strong>Fecha:</strong> Octubre 2025
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

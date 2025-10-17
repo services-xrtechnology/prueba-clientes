@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_inventory_operation_wizard_form" model="ir.ui.view">
+        <field name="name">inventory.operation.wizard.form</field>
+        <field name="model">inventory.operation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Gestión de Inventario">
+                <sheet>
+                    <group>
+                        <field name="project_id" readonly="1"/>
+                    </group>
+
+                    <separator string="Selecciona el Tipo de Operación"/>
+
+                    <field name="operation_type" widget="radio"/>
+
+                    <div class="alert alert-info mt-3" role="alert">
+                        <h5><i class="fa fa-info-circle"/> ¿Qué hace cada opción?</h5>
+                        <ul class="mb-0">
+                            <li><strong>📤 Salida:</strong> Crear nueva operación de entrega/salida de productos del proyecto hacia cliente</li>
+                            <li><strong>🔄 Transferencia:</strong> Crear movimiento interno desde/hacia la ubicación del proyecto</li>
+                        </ul>
+                        <p class="mt-2 mb-0">
+                            <strong>📥 Recepciones:</strong> Se gestionan automáticamente desde las órdenes de compra.
+                            Ve a la pestaña "Inventario → Entradas" para validar recepciones pendientes.
+                        </p>
+                    </div>
+                </sheet>
+
+                <footer>
+                    <button name="action_create_operation"
+                            string="Crear Operación"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista de formulario completa para sale.order.line -->
+    <record id="view_order_line_form_proyecto_manufactura" model="ir.ui.view">
+        <field name="name">sale.order.line.form.proyecto.manufactura</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Línea de Orden de Venta">
+                <header>
+                    <button name="action_open_component_wizard"
+                            string="Gestionar Componentes"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-cogs"
+                            invisible="parent.state not in ['draft', 'sent']"/>
+                    <button name="action_view_components"
+                            string="Ver Componentes"
+                            type="object"
+                            class="btn-secondary"
+                            icon="fa-list-ul"
+                            invisible="not has_components"/>
+                </header>
+                <sheet>
+                    <!-- Campos invisibles necesarios para dependencias -->
+                    <field name="order_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="product_uom_category_id" invisible="1"/>
+                    <field name="has_components" invisible="1"/>
+                    <field name="has_custom_margin" invisible="1"/>
+
+                    <group>
+                        <group name="main_info">
+                            <field name="product_id"/>
+                            <field name="name"/>
+                            <field name="product_uom_qty"/>
+                            <field name="product_uom" groups="uom.group_uom"/>
+                            <field name="price_unit"/>
+                            <field name="discount" groups="product.group_discount_per_so_line"/>
+                            <field name="tax_id" widget="many2many_tags"/>
+                        </group>
+                        <group name="costs_margins">
+                            <field name="profit_margin"/>
+                            <field name="total_cost_usd" readonly="1"/>
+                            <field name="price_subtotal" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- Pestaña de Imágenes -->
+                        <page string="📷 Imágenes del Producto" name="images_tab">
+                            <group string="Sube hasta 2 imágenes que aparecerán en la cotización">
+                                <group string="Imagen 1">
+                                    <field name="image_1" widget="image" options="{'size': [400, 400]}" nolabel="1"/>
+                                    <field name="image_1_filename" invisible="1"/>
+                                </group>
+                                <group string="Imagen 2">
+                                    <field name="image_2" widget="image" options="{'size': [400, 400]}" nolabel="1"/>
+                                    <field name="image_2_filename" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Pestaña de Componentes -->
+                        <page string="🔧 Detalle de Componentes" name="components_tab" invisible="not has_components">
+                            <field name="component_detail_html" nolabel="1" widget="html"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema XR Proyecto Manufactura - ESCAR/ESMIRCA | DOONET</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
+            color: white;
+            padding: 40px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .main-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .main-header .subtitle {
+            font-size: 20px;
+            color: #ecf0f1;
+        }
+
+        .client-badge {
+            background: var(--secondary-color);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 18px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .content-wrapper {
+            background: white;
+            margin: 30px auto;
+            max-width: 1400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .nav-tabs {
+            background: #f8f9fa;
+            padding: 20px 20px 0 20px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .nav-tabs .nav-link {
+            color: #6c757d;
+            font-weight: 600;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            transition: all 0.3s;
+        }
+
+        .nav-tabs .nav-link:hover {
+            background: #e9ecef;
+            color: var(--primary-color);
+        }
+
+        .nav-tabs .nav-link.active {
+            background: white;
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .tab-content {
+            padding: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 18px;
+        }
+
+        .benefit-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid var(--success-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .benefit-box h4 {
+            color: var(--success-color);
+            margin-bottom: 10px;
+        }
+
+        .workflow-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .workflow-step {
+            background: white;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .workflow-step:hover {
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+        }
+
+        .step-number {
+            background: var(--secondary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .metric-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .metric-number {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .screenshot-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #999;
+            margin: 20px 0;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 13px;
+            color: #495057;
+        }
+
+        @media print {
+            .nav-tabs { display: none; }
+            .tab-pane { display: block !important; page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="main-header">
+    <div class="container text-center">
+        <h1><i class="fas fa-rocket"></i> Sistema de Gestión de Proyectos de Manufactura</h1>
+        <div class="subtitle">Módulo XR Proyecto Manufactura - Odoo 17</div>
+        <div class="client-badge">
+            <i class="fas fa-building"></i> Cliente: <strong>ESCAR / ESMIRCA</strong>
+        </div>
+        <div class="mt-3" style="font-size: 16px;">
+            Desarrollado por: <span style="color: var(--secondary-color); font-weight: bold; font-size: 20px;">DOONET</span>
+        </div>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrapper">
+
+    <!-- TABS NAVIGATION -->
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inicio">
+                <i class="fas fa-home"></i> Inicio
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#ventas">
+                <i class="fas fa-shopping-cart"></i> Ventas
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#proyecto">
+                <i class="fas fa-folder-open"></i> Proyecto
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#compras">
+                <i class="fas fa-shopping-bag"></i> Compras
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#manufactura">
+                <i class="fas fa-industry"></i> Manufactura
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#inventario">
+                <i class="fas fa-boxes"></i> Inventario
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#facturacion">
+                <i class="fas fa-file-invoice"></i> Facturación
+            </button>
+        </li>
+    </ul>
+
+    <!-- TAB CONTENT -->
+    <div class="tab-content">
+
+        <!-- ========================================= -->
+        <!-- PESTAÑA: INICIO -->
+        <!-- ========================================= -->
+        <div class="tab-pane fade show active" id="inicio">
+
+            <h2 class="mb-4"><i class="fas fa-chart-line text-primary"></i> Resumen Ejecutivo</h2>
+
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="alert alert-primary" role="alert">
+                        <h4 class="alert-heading"><i class="fas fa-bullseye"></i> Transformación Digital Completa</h4>
+                        <p class="mb-0" style="font-size: 18px;">
+                            Este sistema integral revoluciona la gestión de proyectos de manufactura customizada,
+                            centralizando TODAS las operaciones desde la cotización hasta la entrega final.
+                            <strong>Cada orden de venta se convierte automáticamente en un proyecto completo</strong>
+                            con trazabilidad total de costos, inventario y operaciones en tiempo real.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÉTRICAS CLAVE -->
+            <h3 class="mb-4">📊 Lo que Hemos Logrado</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #3498db, #2980b9);">
+                        <div class="metric-number">13+</div>
+                        <div class="metric-label">Modelos<br/>Extendidos</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #27ae60, #229954);">
+                        <div class="metric-number">25+</div>
+                        <div class="metric-label">Vistas<br/>Personalizadas</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #f39c12, #e67e22);">
+                        <div class="metric-number">7</div>
+                        <div class="metric-label">Wizards<br/>Inteligentes</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                        <div class="metric-number">100%</div>
+                        <div class="metric-label">Trazabilidad<br/>Completa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLUJO GENERAL -->
+            <h3 class="mb-4 mt-5">🔄 Flujo General del Sistema</h3>
+            <div class="workflow-diagram">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>COTIZAR</strong><br/>
+                        Vendedor crea cotización con componentes anidados, imágenes y márgenes calculados automáticamente
+                    </div>
+                </div>
+                <div class="text-center my-3"><i class="fas fa-arrow-down fa-2x text-secondary"></i></div>
+
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>CONFIRMAR</strong><br/>
+                        Sistema crea automáticamente: Proyecto (PROY-XXXX) + Cuenta Analítica + Ubicación de Almacén
+                    </div>
+                </div>
+                <div class="text-center my-3"><i class="fas fa-arrow-down fa-2x text-secondary"></i></div>
+
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>COMPRAR</strong><br/>
+                        Explosión de materiales → Requisición → Recepción automática a ubicación del proyecto
+                    </div>
+                </div>
+                <div class="text-center my-3"><i class="fas fa-arrow-down fa-2x text-secondary"></i></div>
+
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>FABRICAR</strong><br/>
+                        Encargado recolecta materiales → Taller produce → Productos vuelven a ubicación del proyecto
+                    </div>
+                </div>
+                <div class="text-center my-3"><i class="fas fa-arrow-down fa-2x text-secondary"></i></div>
+
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>ENTREGAR</strong><br/>
+                        Salida de inventario con trazabilidad completa
+                    </div>
+                </div>
+                <div class="text-center my-3"><i class="fas fa-arrow-down fa-2x text-secondary"></i></div>
+
+                <div class="workflow-step">
+                    <div class="step-number">6</div>
+                    <div>
+                        <strong>FACTURAR</strong><br/>
+                        Factura automática con proyecto → Cuenta analítica → Reportes en tiempo real
+                    </div>
+                </div>
+            </div>
+
+            <!-- BENEFICIOS PRINCIPALES -->
+            <h3 class="mb-4 mt-5">🎯 Beneficios Principales</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="benefit-box">
+                        <h4><i class="fas fa-dollar-sign"></i> Visibilidad Financiera</h4>
+                        <p class="mb-0">Conocimiento en tiempo real de costos y rentabilidad de cada proyecto.
+                        Dashboard ejecutivo con métricas actualizadas automáticamente.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="benefit-box" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-color: #2196f3;">
+                        <h4 style="color: #1976d2;"><i class="fas fa-bolt"></i> Eficiencia Operativa</h4>
+                        <p class="mb-0">Automatización de cálculos, explosiones de materiales y asignaciones.
+                        Reducción drástica de tiempo en tareas administrativas.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="benefit-box" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-color: #ff9800;">
+                        <h4 style="color: #f57c00;"><i class="fas fa-shield-alt"></i> Control Total</h4>
+                        <p class="mb-0">Segregación física de materiales por proyecto con validaciones de seguridad.
+                        Imposible mezclar materiales entre proyectos.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="benefit-box" style="background: linear-gradient(135deg, #fce4ec, #f8bbd0); border-color: #e91e63;">
+                        <h4 style="color: #c2185b;"><i class="fas fa-chart-line"></i> Escalabilidad</h4>
+                        <p class="mb-0">Capacidad de gestionar 10x más proyectos simultáneamente sin caos.
+                        Sistema diseñado para crecer con la empresa.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- PESTAÑA: VENTAS -->
+        <!-- ========================================= -->
+        <div class="tab-pane fade" id="ventas">
+
+            <h2 class="mb-4"><i class="fas fa-calculator text-primary"></i> Módulo de Ventas - Cotizador Inteligente</h2>
+
+            <!-- COMPONENTES ANIDADOS -->
+            <div class="feature-card">
+                <h3><i class="fas fa-sitemap"></i> Componentes Anidados Recursivos</h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <ul class="feature-list">
+                            <li><strong>Jerarquía ilimitada:</strong> Componentes pueden tener sub-componentes sin límite</li>
+                            <li><strong>Explosión automática:</strong> Sistema explota BoMs recursivamente</li>
+                            <li><strong>Visualización HTML:</strong> Vista jerárquica elegante con costos por nivel</li>
+                            <li><strong>Gestión por wizard:</strong> Interface intuitiva para agregar/editar componentes</li>
+                            <li><strong>Cálculo recursivo:</strong> Costos se calculan desde el nivel más profundo hacia arriba</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-info">
+                            <strong>Ejemplo:</strong><br/>
+                            Set Habitación<br/>
+                            ├─ Cortina Blackout (x2)<br/>
+                            │  ├─ Tela 6m<br/>
+                            │  ├─ Riel 3m<br/>
+                            │  └─ Accesorios<br/>
+                            └─ Cojines (x4)<br/>
+                               ├─ Tela 1m<br/>
+                               └─ Relleno
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CÁLCULO DE COSTOS -->
+            <div class="feature-card">
+                <h3><i class="fas fa-coins"></i> Cálculo Automático de Costos y Precios</h3>
+                <ul class="feature-list">
+                    <li><strong>Desde BoM:</strong> Lee costos de listas de materiales configuradas</li>
+                    <li><strong>Conversión DOP → USD:</strong> Tasa de cambio configurable, conversión automática</li>
+                    <li><strong>Tasa guardada:</strong> Registra tasa usada en cotización para mantener consistencia</li>
+                    <li><strong>Márgenes flexibles:</strong> Global para toda la orden o personalizado por línea</li>
+                    <li><strong>Precio automático:</strong> Costo + Margen = Precio de venta (calculado en tiempo real)</li>
+                    <li><strong>Resumen visual:</strong> Panel con costo total, margen y precio de venta</li>
+                </ul>
+                <div class="benefit-box">
+                    <h4><i class="fas fa-check-circle"></i> Beneficio</h4>
+                    <p class="mb-0">Cotizaciones precisas basadas en costos REALES, no estimaciones.
+                    El vendedor sabe su margen exacto antes de enviar al cliente.</p>
+                </div>
+            </div>
+
+            <!-- IMÁGENES EN COTIZACIÓN -->
+            <div class="feature-card">
+                <h3><i class="fas fa-images"></i> Imágenes en Cotización</h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <ul class="feature-list">
+                            <li><strong>2 fotos por línea:</strong> Imagen 1 e Imagen 2 por cada producto</li>
+                            <li><strong>Columnas opcionales:</strong> Activables en vista de tabla de líneas</li>
+                            <li><strong>Pestaña dedicada:</strong> "📷 Imágenes" en formulario de línea</li>
+                            <li><strong>PDF automático:</strong> Aparecen debajo del producto en cotización impresa</li>
+                            <li><strong>Diseño elegante:</strong> Bordes, espaciado y etiquetas profesionales</li>
+                            <li><strong>Tamaño optimizado:</strong> 200x200px en PDF, 400x400px en edición</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="screenshot-placeholder">
+                            <i class="fas fa-camera fa-3x mb-3"></i><br/>
+                            Vista previa:<br/>
+                            Línea con 2 fotos<br/>
+                            mostrando producto
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SISTEMA DE VERSIONADO (NUEVO) -->
+            <div class="feature-card" style="border-color: var(--warning-color); border-width: 3px;">
+                <h3><i class="fas fa-code-branch"></i> Sistema de Versionado de Cotizaciones <span class="badge bg-warning text-dark">NUEVO</span></h3>
+
+                <div class="alert alert-warning">
+                    <strong><i class="fas fa-star"></i> Funcionalidad Destacada:</strong> Gestión profesional de cambios solicitados por el cliente
+                </div>
+
+                <h4 class="mt-4">¿Cómo Funciona?</h4>
+                <div class="workflow-diagram">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fas fa-file-alt fa-3x text-primary mb-3"></i>
+                                <h5>Versión Original</h5>
+                                <p class="small">SO001 (V1)<br/>$100,000<br/>Estado: Enviada</p>
+                            </div>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-center justify-content-center">
+                            <i class="fas fa-arrow-right fa-2x text-secondary"></i>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-warning bg-opacity-10 rounded">
+                                <i class="fas fa-edit fa-3x text-warning mb-3"></i>
+                                <h5>Cliente Pide Cambio</h5>
+                                <p class="small">"Cambia material<br/>por uno diferente"</p>
+                            </div>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-center justify-content-center">
+                            <i class="fas fa-arrow-right fa-2x text-secondary"></i>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 bg-success bg-opacity-10 rounded">
+                                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                                <h5>Nueva Versión</h5>
+                                <p class="small">SO001-V2<br/>$110,000<br/>V1 Cancelada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mt-4">Características del Sistema de Versiones:</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="feature-list">
+                            <li><strong>Botón "📝 Nueva Versión"</strong> en header de cotización</li>
+                            <li><strong>Wizard intuitivo:</strong> Solicita motivo del cambio</li>
+                            <li><strong>Duplicación completa:</strong> Copia líneas, componentes e imágenes</li>
+                            <li><strong>Nomenclatura clara:</strong> SO001, SO001-V2, SO001-V3...</li>
+                            <li><strong>Cancelación automática:</strong> Solo una versión activa a la vez</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="feature-list">
+                            <li><strong>Historial acumulado:</strong> Registro de todos los cambios</li>
+                            <li><strong>Smart button:</strong> Contador de versiones relacionadas</li>
+                            <li><strong>Pestaña "Historial":</strong> Vista de todas las versiones</li>
+                            <li><strong>Mensajes en chatter:</strong> Notificaciones elegantes</li>
+                            <li><strong>Comparación fácil:</strong> Ver montos y fechas lado a lado</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="benefit-box">
+                    <h4><i class="fas fa-lightbulb"></i> Beneficio</h4>
+                    <p class="mb-0">
+                        <strong>Profesionalismo extremo:</strong> El cliente ve que cada solicitud de cambio se documenta.
+                        <strong>Trazabilidad total:</strong> Sabes exactamente por qué cambiaron los precios.
+                        <strong>Auditoría completa:</strong> Historial de negociación preservado.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXPORTACIÓN -->
+            <div class="feature-card">
+                <h3><i class="fas fa-file-excel"></i> Exportación a Excel</h3>
+                <ul class="feature-list">
+                    <li>Botón en pestaña de componentes</li>
+                    <li>Excel formateado con colores y estructura</li>
+                    <li>Explosión completa de materiales</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- PESTAÑA: PROYECTO -->
+        <!-- ========================================= -->
+        <div class="tab-pane fade" id="proyecto">
+
+            <h2 class="mb-4"><i class="fas fa-project-diagram text-primary"></i> Módulo de Proyecto - Hub Central</h2>
+
+            <!-- CREACIÓN AUTOMÁTICA -->
+            <div class="feature-card">
+                <h3><i class="fas fa-magic"></i> Creación Automática de Proyecto</h3>
+
+                <div class="alert alert-success">
+                    <strong><i class="fas fa-zap"></i> Un Solo Click:</strong> Al confirmar la orden de venta,
+                    el sistema crea automáticamente TODA la infraestructura necesaria en 2 segundos.
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card border-primary">
+                            <div class="card-body text-center">
+                                <i class="fas fa-folder-open fa-3x text-primary mb-3"></i>
+                                <h5>Proyecto</h5>
+                                <p class="small">Código: PROY-0001<br/>Nomenclatura completa<br/>Con toda la info</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-success">
+                            <div class="card-body text-center">
+                                <i class="fas fa-chart-pie fa-3x text-success mb-3"></i>
+                                <h5>Cuenta Analítica</h5>
+                                <p class="small">[PROY-0001] Cliente<br/>Para tracking financiero<br/>Automática</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-warning">
+                            <div class="card-body text-center">
+                                <i class="fas fa-map-marker-alt fa-3x text-warning mb-3"></i>
+                                <h5>Ubicación Almacén</h5>
+                                <p class="small">WH/Existencias/PROY-0001<br/>Dedicada y protegida<br/>Física</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mt-4">Mensaje Elegante en Chatter:</h4>
+                <div class="p-3 border rounded bg-light">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success text-white rounded-circle p-3 me-3">
+                            <i class="fas fa-check fa-2x"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-success mb-1">Proyecto Creado Exitosamente</h5>
+                            <p class="text-muted small mb-0">Sistema configurado automáticamente</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded">
+                        <div><span class="text-muted">📌 Código:</span> <strong>PROY-0001</strong></div>
+                        <div><span class="text-muted">💰 Monto:</span> <strong>$112,836.93</strong></div>
+                        <div><span class="text-muted">💱 Tasa:</span> <strong>1 USD = 60.00 DOP</strong></div>
+                        <div><span class="text-muted">📊 Cuenta:</span> [PROY-0001] Cliente</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD EJECUTIVO -->
+            <div class="feature-card">
+                <h3><i class="fas fa-tachometer-alt"></i> Dashboard Ejecutivo</h3>
+                <p><strong>Primera pestaña del proyecto:</strong> Resumen visual con métricas clave</p>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Información Financiera:</h5>
+                        <ul class="feature-list">
+                            <li>Monto total del proyecto (grande, destacado)</li>
+                            <li>Pagos recibidos con porcentaje</li>
+                            <li>Pendiente de cobro con porcentaje</li>
+                            <li>TODO en dólares (USD)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Resumen de Operaciones (2 columnas):</h5>
+                        <ul class="feature-list">
+                            <li><strong>Columna 1:</strong> Compras, Manufactura, Facturas, Inventario (solo contadores)</li>
+                            <li><strong>Columna 2:</strong> Almacén, Ubicación, Cuenta Analítica, Fecha Inicio</li>
+                            <li>Diseño limpio (fondo blanco, bordes grises)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTEBOOKS -->
+            <div class="feature-card">
+                <h3><i class="fas fa-book"></i> Notebooks Organizados por Funcionalidad</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <i class="fas fa-boxes"></i> Inventario
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>📥 Entradas (recepciones)</li>
+                                    <li>📤 Salidas (entregas)</li>
+                                    <li>🔄 Transferencias internas</li>
+                                    <li>Campos separados para filtrado correcto</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-success text-white">
+                                <i class="fas fa-money-bill"></i> Pagos
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>💸 Pagos a Proveedores</li>
+                                    <li>💰 Cobros de Cliente</li>
+                                    <li>Separados por tipo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-info text-white">
+                                <i class="fas fa-file-invoice"></i> Facturas
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>💵 Facturas Cliente (primero)</li>
+                                    <li>📄 Facturas Proveedor</li>
+                                    <li>Con estado de pago</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-warning text-dark">
+                                <i class="fas fa-cogs"></i> Más...
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>🏭 Manufactura</li>
+                                    <li>📦 Compras</li>
+                                    <li>📝 Notas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRAZABILIDAD -->
+            <div class="feature-card">
+                <h3><i class="fas fa-link"></i> Trazabilidad 100% - Campo project_id en Todo</h3>
+                <p class="lead">El campo <code>project_id</code> está presente en <strong>13+ modelos diferentes</strong>:</p>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="tech-badge bg-primary text-white w-100 mb-2">stock.picking</div>
+                        <div class="tech-badge bg-primary text-white w-100 mb-2">stock.move</div>
+                        <div class="tech-badge bg-primary text-white w-100 mb-2">stock.move.line</div>
+                        <div class="tech-badge bg-primary text-white w-100 mb-2">stock.quant</div>
+                        <div class="tech-badge bg-primary text-white w-100">stock.valuation.layer</div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="tech-badge bg-success text-white w-100 mb-2">account.move</div>
+                        <div class="tech-badge bg-success text-white w-100 mb-2">account.move.line</div>
+                        <div class="tech-badge bg-success text-white w-100">account.payment</div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="tech-badge bg-warning text-dark w-100 mb-2">purchase.order</div>
+                        <div class="tech-badge bg-warning text-dark w-100 mb-2">purchase.order.line</div>
+                        <div class="tech-badge bg-warning text-dark w-100 mb-2">mrp.production</div>
+                        <div class="tech-badge bg-warning text-dark w-100">mrp.workorder</div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="tech-badge bg-info text-white w-100 mb-2">sale.order</div>
+                        <div class="tech-badge bg-info text-white w-100 mb-2">sale.order.line</div>
+                        <div class="tech-badge bg-info text-white w-100">stock.location</div>
+                    </div>
+                </div>
+
+                <div class="benefit-box mt-4">
+                    <h4><i class="fas fa-database"></i> Resultado</h4>
+                    <p class="mb-0">
+                        <strong>CUALQUIER</strong> registro en el sistema puede filtrarse y reportarse por proyecto.
+                        Reportes precisos. Costos en tiempo real. Decisiones basadas en datos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- VALIDACIONES -->
+            <div class="feature-card">
+                <h3><i class="fas fa-shield-alt"></i> Validaciones de Seguridad</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="alert alert-success">
+                            <h5 class="alert-heading">✅ Permitido</h5>
+                            <p class="mb-0 small">
+                                Orden de Manufactura del <strong>PROY-0001</strong><br/>
+                                consume materiales de ubicación <strong>PROY-0001</strong><br/>
+                                <span class="badge bg-success">✓ Proyecto coincide</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-danger">
+                            <h5 class="alert-heading">❌ Bloqueado</h5>
+                            <p class="mb-0 small">
+                                Orden de Manufactura del <strong>PROY-0002</strong><br/>
+                                intenta usar materiales de <strong>PROY-0001</strong><br/>
+                                <span class="badge bg-danger">⚠️ NO PUEDES USAR MATERIAL DE OTRO PROYECTO</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- PESTAÑA: COMPRAS -->
+        <!-- ========================================= -->
+        <div class="tab-pane fade" id="compras">
+
+            <h2 class="mb-4"><i class="fas fa-shopping-bag text-primary"></i> Módulo de Compras Inteligentes</h2>
+
+            <!-- FLUJO COMPLETO -->
+            <div class="feature-card">
+                <h3><i class="fas fa-route"></i> Flujo Completo de Compras</h3>
+
+                <div class="row">
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="p-4 bg-light rounded">
+                            <div class="step-number mb-3">1</div>
+                            <h5>Crear Requisición</h5>
+                            <p class="small">Desde proyecto<br/>OC vacía<br/>Proveedor por defecto</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="p-4 bg-light rounded">
+                            <div class="step-number mb-3" style="background: var(--success-color);">2</div>
+                            <h5>Cargar Materiales</h5>
+                            <p class="small">Wizard inteligente<br/>Explosión BoM<br/>Stock disponible</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="p-4 bg-light rounded">
+                            <div class="step-number mb-3" style="background: var(--warning-color);">3</div>
+                            <h5>Asignar Proveedor</h5>
+                            <p class="small">Pre-selección<br/>Últimos precios<br/>Editable</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="p-4 bg-light rounded">
+                            <div class="step-number mb-3" style="background: var(--danger-color);">4</div>
+                            <h5>Confirmar</h5>
+                            <p class="small">Recepción automática<br/>A ubicación proyecto<br/>Costos registrados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIZARD EXPLOSIÓN -->
+            <div class="feature-card">
+                <h3><i class="fas fa-calculator"></i> Wizard de Explosión de Materiales</h3>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Material</th>
+                                <th>Necesario</th>
+                                <th>Stock General</th>
+                                <th>Stock Proyecto</th>
+                                <th>A Comprar</th>
+                                <th>Proveedor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tela Blackout</td>
+                                <td>300m</td>
+                                <td class="table-warning">50m</td>
+                                <td class="table-info">0m</td>
+                                <td class="table-success"><strong>250m</strong></td>
+                                <td>Proveedor A</td>
+                            </tr>
+                            <tr>
+                                <td>Rieles Metálicos</td>
+                                <td>100 pzas</td>
+                                <td class="table-success">150 pzas</td>
+                                <td class="table-info">0 pzas</td>
+                                <td class="table-danger">0 pzas</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <ul class="feature-list">
+                    <li><strong>Cálculo inteligente:</strong> Necesario - Stock General - Stock Proyecto = A Comprar</li>
+                    <li><strong>Auto-selección:</strong> Marca automáticamente lo que falta comprar</li>
+                    <li><strong>Proveedores sugeridos:</strong> Basado en historial de compras</li>
+                    <li><strong>Último precio visible:</strong> Precio histórico de compra a ese proveedor</li>
+                    <li><strong>Editable:</strong> Usuario puede ajustar cantidades y proveedores</li>
+                    <li><strong>Botones:</strong> Seleccionar Todo / Deseleccionar Todo</li>
+                </ul>
+            </div>
+
+            <!-- CONFIGURACIÓN -->
+            <div class="feature-card">
+                <h3><i class="fas fa-cog"></i> Configuración en Compañía</h3>
+                <div class="alert alert-warning">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Proveedor por Defecto</h5>
+                    <p class="mb-0">
+                        Al crear requisición, se asigna automáticamente un proveedor configurable.<br/>
+                        <strong>Alerta roja visible</strong> si no se cambia antes de confirmar.<br/>
+                        <strong>Validación:</strong> No permite confirmar sin cambiar proveedor.
+                    </p>
+                </div>
+                <ul class="feature-list">
+                    <li>Almacén para proyectos (dónde crear ubicaciones)</li>
+                    <li>Plan analítico (para cuentas automáticas)</li>
+                    <li>Proveedor por defecto (temporal, usuario lo cambia)</li>
+                </ul>
+            </div>
+
+            <!-- AUTOMATIZACIÓN -->
+            <div class="feature-card">
+                <h3><i class="fas fa-robot"></i> Automatización Total</h3>
+                <ul class="feature-list">
+                    <li><strong>Cuenta analítica:</strong> Asignada automáticamente a cada línea de compra</li>
+                    <li><strong>Ubicación destino:</strong> Configurada a ubicación del proyecto</li>
+                    <li><strong>Proyecto en picking:</strong> Recepción hereda proyecto automáticamente</li>
+                    <li><strong>Proyecto en movimientos:</strong> Todos los stock.move con proyecto</li>
+                    <li><strong>Costos en tiempo real:</strong> Al registrar factura, gasto se registra en proyecto</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- PESTAÑA: MANUFACTURA -->
+        <!-- ========================================= -->
+        <div class="tab-pane fade" id="manufactura">
+
+            <h2 class="mb-4"><i class="fas fa-industry text-primary"></i> Módulo de Manufactura Vinculada</h2>
+
+            <!-- 2 MODOS -->
+            <div class="feature-card">
+                <h3><i class="fas fa-random"></i> 2 Modos de Fabricación</h3>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card border-success">
+                            <div class="card-header bg-success text-white">
+                                <strong>MODO 1:</strong> Productos de Orden de Venta
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Para productos customizados SIN BoM fija</strong></p>
+                                <ul class="feature-list">
+                                    <li>Selecciona producto de la cotización</li>
+                                    <li>Sistema lee componentes definidos en venta</li>
+                                    <li>Explota BoMs de cada componente</li>
+                                    <li>Crea movimientos de consumo automáticamente</li>
+                                    <li>Ideal para: Cortinas, muebles, tapicería customizada</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <strong>MODO 2:</strong> Otros Productos
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Para productos con BoM configurada</strong></p>
+                                <ul class="feature-list">
+                                    <li>Selecciona cualquier producto</li>
+                                    <li>Busca BoM automáticamente</li>
+                                    <li>Flujo tradicional de Odoo</li>
+                                    <li>Validación: Requiere BoM</li>
+                                    <li>Ideal para: Productos estándar repetitivos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 PASOS -->
+            <div class="feature-card">
+                <h3><i class="fas fa-shoe-prints"></i> Configuración en 2 Pasos (Pick Before Manufacturing)</h3>
+
+                <div class="alert alert-info">
+                    <strong><i class="fas fa-info-circle"></i> ¿Por qué 2 pasos?</strong><br/>
+                    Involucra al encargado de inventario en la recolección de materiales,
+                    manteniendo costos automáticos de Odoo.
+                </div>
+
+                <div class="workflow-diagram">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <strong>Crear Manufactura desde Proyecto</strong><br/>
+                            <span class="text-muted">Wizard con 2 modos, selecciona producto y cantidad</span>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <strong>Confirmar Orden de Manufactura</strong><br/>
+                            <span class="text-muted">Sistema genera picking de recolección automáticamente</span><br/>
+                            <span class="badge bg-success">Override modifica origen = Ubicación PROY-XXXX</span>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <strong>Encargado Valida Recolección (WH/PC/XXXX)</strong><br/>
+                            <span class="text-muted">Materiales: WH/Existencias/PROY-0001 → WH/Preproducción</span><br/>
+                            <span class="badge bg-warning text-dark">Campo: Empleado que recibe</span>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <strong>Taller Produce y Valida</strong><br/>
+                            <span class="text-muted">Consume: Preproducción → Production (virtual)</span><br/>
+                            <span class="badge bg-success">Override modifica destino = Ubicación PROY-XXXX</span>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step" style="border-color: var(--success-color);">
+                        <div class="step-number" style="background: var(--success-color);">✓</div>
+                        <div>
+                            <strong>Productos Terminados en Proyecto</strong><br/>
+                            <span class="text-success">Ubicación: WH/Existencias/PROY-0001</span><br/>
+                            <span class="badge bg-info">Costos registrados en cuenta analítica</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTABILIDAD AUTOMÁTICA -->
+            <div class="feature-card">
+                <h3><i class="fas fa-coins"></i> Costos y Contabilidad Automática</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Valorización de Inventario:</h5>
+                        <ul class="feature-list">
+                            <li>Asientos contables generados automáticamente</li>
+                            <li>Débito: Inventario en Manufactura (WIP)</li>
+                            <li>Crédito: Inventario de Productos</li>
+                            <li><strong>Distribución analítica del proyecto incluida</strong></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Registro en Proyecto:</h5>
+                        <ul class="feature-list">
+                            <li>Materiales consumidos registrados</li>
+                            <li>Productos creados valorados</li>
+                            <li>Mano de obra (si se configura)</li>
+                            <li>Todo en cuenta analítica del proyecto</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-success mt-3">
+                    <strong>Ejemplo de Asiento:</strong><br/>
+                    Material Tela: $250 | Cuenta Analítica: <code>[PROY-0001]</code> ✅
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- PESTAÑA: INVENTARIO -->
+        <!-- ========================================= -->
+        <div class="tab-pane fade" id="inventario">
+
+            <h2 class="mb-4"><i class="fas fa-warehouse text-primary"></i> Módulo de Inventario Controlado</h2>
+
+            <!-- UBICACIONES DEDICADAS -->
+            <div class="feature-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Ubicación Dedicada por Proyecto</h3>
+
+                <div class="alert alert-primary">
+                    <h5><i class="fas fa-key"></i> Concepto Clave</h5>
+                    <p class="mb-0">
+                        Cada proyecto tiene su propia ubicación física en el almacén.<br/>
+                        <strong>Segregación total</strong> de materiales entre proyectos.
+                    </p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Nomenclatura:</h5>
+                        <div class="p-3 bg-light rounded font-monospace">
+                            WH/Existencias/PROY-0001 - S00001 - Cliente #1
+                        </div>
+                        <p class="small text-muted mt-2">Incluye: Código proyecto, orden venta y cliente</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Creación Automática:</h5>
+                        <ul class="feature-list">
+                            <li>Al confirmar orden de venta</li>
+                            <li>En almacén configurado en compañía</li>
+                            <li>Con project_id asignado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GESTIÓN DE INVENTARIO -->
+            <div class="feature-card">
+                <h3><i class="fas fa-tasks"></i> Wizard de Gestión de Inventario</h3>
+                <p><strong>Botón en proyecto:</strong> 📦 Gestión Inventario</p>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-danger text-white">
+                                📤 Salida de Inventario
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>Crea picking de salida (outgoing)</li>
+                                    <li>Origen = Ubicación del proyecto (automático)</li>
+                                    <li>Destino = Cliente</li>
+                                    <li>project_id asignado</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-warning text-dark">
+                                🔄 Transferencia Interna
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>Crea picking interno</li>
+                                    <li>Origen = Ubicación proyecto (sugerido)</li>
+                                    <li>Destino = Usuario decide</li>
+                                    <li>Empleado que recibe obligatorio</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VALIDACIONES -->
+            <div class="feature-card">
+                <h3><i class="fas fa-lock"></i> Sistema de Validaciones Inteligentes</h3>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Regla</th>
+                                        <th>Validación</th>
+                                        <th>Momento</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Ubicación con proyecto</strong></td>
+                                        <td>Solo se puede mover si movimiento tiene ese proyecto</td>
+                                        <td>Al validar picking (state=done)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Proyectos diferentes</strong></td>
+                                        <td>No puedes usar material del PROY-A para PROY-B</td>
+                                        <td>Al validar picking</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Empleado en salidas</strong></td>
+                                        <td>Transferencias internas requieren empleado que recibe</td>
+                                        <td>Al validar transferencia</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Proveedor por defecto</strong></td>
+                                        <td>No permite confirmar OC con proveedor temporal</td>
+                                        <td>Al confirmar orden de compra</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAMPOS EN MODELOS -->
+            <div class="feature-card">
+                <h3><i class="fas fa-database"></i> Trazabilidad en Inventario</h3>
+                <p>Campo <code>project_id</code> visible en:</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="tech-badge bg-primary text-white w-100 mb-2">
+                            <i class="fas fa-truck"></i> stock.picking
+                        </div>
+                        <p class="small text-muted">Transferencias, recepciones, entregas</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="tech-badge bg-primary text-white w-100 mb-2">
+                            <i class="fas fa-exchange-alt"></i> stock.move
+                        </div>
+                        <p class="small text-muted">Movimientos de inventario</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="tech-badge bg-primary text-white w-100 mb-2">
+                            <i class="fas fa-cubes"></i> stock.quant
+                        </div>
+                        <p class="small text-muted">Inventario disponible</p>
+                    </div>
+                </div>
+                <ul class="feature-list mt-3">
+                    <li><strong>stock.move.line:</strong> Operaciones detalladas con proyecto</li>
+                    <li><strong>stock.valuation.layer:</strong> Valorización con proyecto para reportes</li>
+                    <li><strong>stock.location:</strong> Ubicaciones marcadas con su proyecto</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- PESTAÑA: FACTURACIÓN -->
+        <!-- ========================================= -->
+        <div class="tab-pane fade" id="facturacion">
+
+            <h2 class="mb-4"><i class="fas fa-file-invoice-dollar text-primary"></i> Módulo de Facturación Integrada</h2>
+
+            <!-- HERENCIA AUTOMÁTICA -->
+            <div class="feature-card">
+                <h3><i class="fas fa-link"></i> Herencia Automática de Proyecto</h3>
+
+                <div class="workflow-diagram">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <strong>Orden de Venta con Proyecto</strong><br/>
+                            <span class="text-muted">SO001 | project_id = PROY-0001</span>
+                        </div>
+                    </div>
+                    <div class="text-center"><i class="fas fa-arrow-down fa-2x text-secondary"></i></div>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <strong>Usuario Crea Factura</strong><br/>
+                            <span class="text-muted">Wizard simplificado (sin opciones de anticipo)</span>
+                        </div>
+                    </div>
+                    <div class="text-center"><i class="fas fa-arrow-down fa-2x text-secondary"></i></div>
+                    <div class="workflow-step" style="border-color: var(--success-color);">
+                        <div class="step-number" style="background: var(--success-color);">✓</div>
+                        <div>
+                            <strong>Factura Creada con Proyecto Automático</strong><br/>
+                            <span class="text-success">project_id = PROY-0001 ✅</span><br/>
+                            <span class="badge bg-info">Cuenta analítica asignada</span>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="feature-list mt-3">
+                    <li><strong>Override de _create_invoices():</strong> Método que hereda proyecto automáticamente</li>
+                    <li><strong>Propagación a líneas:</strong> Todas las líneas de factura reciben el proyecto</li>
+                    <li><strong>Apuntes contables:</strong> account.move.line con proyecto y analítica</li>
+                    <li><strong>Visible en notebooks:</strong> Facturas separadas (Cliente/Proveedor)</li>
+                </ul>
+            </div>
+
+            <!-- PROPAGACIÓN -->
+            <div class="feature-card">
+                <h3><i class="fas fa-project-diagram"></i> Propagación en Cascada</h3>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card border-info">
+                            <div class="card-header bg-info text-white">Header Factura</div>
+                            <div class="card-body">
+                                <code>project_id = PROY-0001</code>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-1 d-flex align-items-center justify-content-center">
+                        <i class="fas fa-arrow-right fa-2x text-info"></i>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-info">
+                            <div class="card-header bg-info text-white">Líneas Factura</div>
+                            <div class="card-body small">
+                                <code>project_id = PROY-0001</code><br/>
+                                <code>analytic_distribution</code>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-1 d-flex align-items-center justify-content-center">
+                        <i class="fas fa-arrow-right fa-2x text-info"></i>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-success">
+                            <div class="card-header bg-success text-white">Apuntes Contables</div>
+                            <div class="card-body small">
+                                <code>project_id = PROY-0001</code><br/>
+                                <code>analytic_distribution</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefit-box mt-4">
+                    <h4><i class="fas fa-chart-line"></i> Resultado</h4>
+                    <p class="mb-0">
+                        <strong>Reportes financieros precisos por proyecto.</strong><br/>
+                        Filtra por cuenta analítica y obtienes TODOS los ingresos y gastos del proyecto.
+                        Rentabilidad calculable en tiempo real.
+                    </p>
+                </div>
+            </div>
+
+            <!-- WIZARD SIMPLIFICADO -->
+            <div class="feature-card">
+                <h3><i class="fas fa-magic"></i> Wizard de Facturación Simplificado</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-secondary text-white">
+                                <del>Wizard Original de Odoo</del>
+                            </div>
+                            <div class="card-body">
+                                <ul class="small">
+                                    <li><del>Factura normal</del></li>
+                                    <li><del>Anticipo (porcentaje)</del></li>
+                                    <li><del>Anticipo (importe fijo)</del></li>
+                                </ul>
+                                <p class="text-muted small mb-0">Confuso para usuarios</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-success">
+                            <div class="card-header bg-success text-white">
+                                ✅ Wizard Personalizado
+                            </div>
+                            <div class="card-body">
+                                <ul class="small">
+                                    <li class="text-success"><strong>Solo factura normal</strong></li>
+                                    <li>Opciones de anticipo ocultas</li>
+                                    <li>Proceso más rápido</li>
+                                </ul>
+                                <p class="text-success small mb-0"><strong>Simple y directo</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAMPO PROYECTO EN VISTAS -->
+            <div class="feature-card">
+                <h3><i class="fas fa-eye"></i> Campo Proyecto Visible</h3>
+                <ul class="feature-list">
+                    <li><strong>Formulario de factura:</strong> Campo "Proyecto" con label después del cliente</li>
+                    <li><strong>Líneas de factura:</strong> Columna opcional "Proyecto" (hide por defecto)</li>
+                    <li><strong>Vista tree:</strong> Proyecto en facturas cliente y proveedor</li>
+                    <li><strong>Apuntes contables:</strong> Proyecto visible en vistas de account.move.line</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="container mt-5 mb-5">
+    <div class="card border-0 shadow-lg">
+        <div class="card-body text-center p-5" style="background: linear-gradient(135deg, var(--primary-color), #34495e); color: white; border-radius: 15px;">
+            <h2 class="mb-3"><i class="fas fa-rocket"></i> DOONET</h2>
+            <p class="lead">Transformando empresas con soluciones Odoo de clase mundial</p>
+            <div class="mt-4" style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px;">
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Módulo:</strong><br/>
+                        XR Proyecto Manufactura v2.0.0
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Plataforma:</strong><br/>
+                        Odoo 17 Enterprise
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Cliente:</strong><br/>
+                        ESCAR / ESMIRCA
+                    </div>
+                </div>
+                <div class="mt-3 text-muted">
+                    <small>Octubre 2025 | Desarrollado con excelencia por DOONET</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

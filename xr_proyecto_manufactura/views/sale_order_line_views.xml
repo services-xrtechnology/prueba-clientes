@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Heredar vista de orden de venta para agregar campos en las líneas -->
+    <record id="view_order_form_line_inherit_proyecto_manufactura" model="ir.ui.view">
+        <field name="name">sale.order.form.line.inherit.proyecto.manufactura</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Agregar campos en el tree de líneas de orden -->
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="after">
+                <field name="component_count" optional="hide"/>
+                <field name="total_cost_usd" optional="show" sum="Total Costo"/>
+                <field name="profit_margin" optional="show"/>
+                <field name="image_1" widget="image" optional="hide" width="80px"/>
+                <field name="image_2" widget="image" optional="hide" width="80px"/>
+                <field name="has_components" column_invisible="1"/>
+                <field name="has_custom_margin" column_invisible="1"/>
+                <field name="image_1_filename" column_invisible="1"/>
+                <field name="image_2_filename" column_invisible="1"/>
+                <button name="action_open_component_wizard"
+                        string="Componentes"
+                        type="object"
+                        icon="fa-cogs"
+                        class="btn-link"
+                        invisible="parent.state not in ['draft', 'sent']"
+                        title="Gestionar componentes"/>
+            </xpath>
+
+            <!-- Agregar botones en el form de línea dentro de la orden -->
+            <xpath expr="//field[@name='order_line']/form//field[@name='product_id']" position="before">
+                <header>
+                    <button name="action_open_component_wizard"
+                            string="Gestionar Componentes"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-cogs"
+                            invisible="parent.state not in ['draft', 'sent']"/>
+                    <button name="action_view_components"
+                            string="Ver Componentes"
+                            type="object"
+                            class="btn-secondary"
+                            icon="fa-list-ul"
+                            invisible="not has_components"/>
+                </header>
+            </xpath>
+
+            <!-- Agregar campos en el form de línea -->
+            <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="after">
+                <field name="profit_margin"/>
+                <field name="total_cost_usd" readonly="1"/>
+                <field name="has_components" invisible="1"/>
+            </xpath>
+
+            <!-- Agregar notebook con pestañas (después del product_id) -->
+            <xpath expr="//field[@name='order_line']/form//field[@name='product_uom_qty']" position="after">
+                <notebook>
+                    <!-- Pestaña de Imágenes -->
+                    <page string="📷 Imágenes" name="images_tab">
+                        <group string="Imágenes del Producto" col="2">
+                            <group string="Foto 1">
+                                <field name="image_1" widget="image" class="oe_avatar" options="{'size': [400, 400]}"/>
+                                <field name="image_1_filename" invisible="1"/>
+                            </group>
+                            <group string="Foto 2">
+                                <field name="image_2" widget="image" class="oe_avatar" options="{'size': [400, 400]}"/>
+                                <field name="image_2_filename" invisible="1"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <!-- Pestaña de Componentes (si tiene componentes) -->
+                    <page string="🔧 Componentes" name="components_tab" invisible="not has_components">
+                        <field name="component_detail_html" nolabel="1" widget="html"/>
+                    </page>
+                </notebook>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

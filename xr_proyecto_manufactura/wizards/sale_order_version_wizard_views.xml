@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_order_version_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.version.wizard.form</field>
+        <field name="model">sale.order.version.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Nueva Versión de Cotización">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <h4 class="alert-heading">
+                            <i class="fa fa-info-circle"/> ¿Qué hace esta opción?
+                        </h4>
+                        <p class="mb-0">
+                            Crea una copia exacta de la cotización actual con un número de versión nuevo.
+                            La cotización anterior quedará como referencia histórica.
+                        </p>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="order_id" readonly="1"/>
+                            <field name="current_version" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="new_version" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <separator string="Motivo del Cambio"/>
+                    <field name="change_reason" nolabel="1" placeholder="Describe por qué se crea esta nueva versión. Ej: Cliente solicitó cambiar cortinas blackout por sheer"/>
+
+                    <div class="alert alert-warning mt-3" role="alert">
+                        <strong>⚠️ Importante:</strong>
+                        <ul class="mb-0">
+                            <li>Se duplicarán todas las líneas y componentes</li>
+                            <li>Podrás modificar libremente la nueva versión</li>
+                            <li>La versión anterior quedará como referencia</li>
+                            <li>El historial de cambios se mantendrá</li>
+                        </ul>
+                    </div>
+                </sheet>
+
+                <footer>
+                    <button name="action_create_version"
+                            string="Crear Nueva Versión"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

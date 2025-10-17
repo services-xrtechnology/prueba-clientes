@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ========== CENTROS DE TRABAJO ========== -->
+
+        <record id="workcenter_corte" model="mrp.workcenter">
+            <field name="name">DEMO - Centro de Corte</field>
+            <field name="code">DEMO-CORTE</field>
+            <field name="costs_hour">200.0</field>
+            <field name="time_efficiency">100.0</field>
+            <field name="capacity">1.0</field>
+        </record>
+
+        <record id="workcenter_costura" model="mrp.workcenter">
+            <field name="name">DEMO - Centro de Costura</field>
+            <field name="code">DEMO-COSTURA</field>
+            <field name="costs_hour">200.0</field>
+            <field name="time_efficiency">100.0</field>
+            <field name="capacity">1.0</field>
+        </record>
+
+        <record id="workcenter_bordado" model="mrp.workcenter">
+            <field name="name">DEMO - Centro de Bordado</field>
+            <field name="code">DEMO-BORDADO</field>
+            <field name="costs_hour">250.0</field>
+            <field name="time_efficiency">100.0</field>
+            <field name="capacity">1.0</field>
+        </record>
+
+        <record id="workcenter_instalacion" model="mrp.workcenter">
+            <field name="name">DEMO - Centro de Instalación</field>
+            <field name="code">DEMO-INSTALL</field>
+            <field name="costs_hour">250.0</field>
+            <field name="time_efficiency">100.0</field>
+            <field name="capacity">1.0</field>
+        </record>
+
+    </data>
+</odoo>

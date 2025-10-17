@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_purchase_order_form_inherit_project" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.project</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Agregar botón para cargar materiales -->
+            <xpath expr="//header" position="inside">
+                <button name="action_load_materials_from_sale"
+                        string="📤 Materiales Ventas"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-upload"
+                        invisible="state != 'draft' or not project_id"
+                        help="Cargar materiales desde la orden de venta del proyecto"/>
+            </xpath>
+
+            <!-- Agregar alerta entre header y sheet -->
+            <xpath expr="//sheet" position="before">
+                <field name="has_default_supplier" invisible="1"/>
+                <div class="alert alert-danger m-3" role="alert"
+                     invisible="not has_default_supplier or state != 'draft'"
+                     style="margin: 15px !important;">
+                    <div class="d-flex align-items-center">
+                        <i class="fa fa-exclamation-triangle fa-3x me-3" style="color: #dc3545;"/>
+                        <div>
+                            <h4 class="alert-heading mb-1">⚠️ ATENCIÓN: Proveedor Por Defecto</h4>
+                            <p class="mb-0">
+                                Este proveedor es el configurado por defecto en el sistema para requisiciones.
+                                <strong>Debes cambiarlo a un proveedor real antes de confirmar esta orden.</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="project_id" options="{'no_create': True}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

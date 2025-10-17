@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista del wizard de explosión de materiales -->
+    <record id="view_purchase_explosion_wizard_form" model="ir.ui.view">
+        <field name="name">purchase.explosion.wizard.form</field>
+        <field name="model">purchase.explosion.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cargar Materiales desde Ventas">
+                <sheet>
+                    <!-- Información del proyecto y OC -->
+                    <group>
+                        <group>
+                            <field name="project_id" readonly="1"/>
+                            <field name="purchase_order_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <label for="total_lines" string="Resumen"/>
+                            <div>
+                                <span class="text-muted">Total materiales: </span>
+                                <strong><field name="total_lines" class="oe_inline"/></strong>
+                                <span class="text-muted"> | Seleccionados: </span>
+                                <strong class="text-primary"><field name="selected_lines" class="oe_inline"/></strong>
+                            </div>
+                        </group>
+                    </group>
+
+                    <separator string="Materiales Necesarios"/>
+
+                    <!-- Botones de selección rápida -->
+                    <div class="mb-2">
+                        <button name="action_select_all"
+                                string="✓ Seleccionar Todo"
+                                type="object"
+                                class="btn-sm btn-link"/>
+                        <button name="action_deselect_all"
+                                string="✗ Deseleccionar Todo"
+                                type="object"
+                                class="btn-sm btn-link"/>
+                    </div>
+
+                    <!-- Lista de materiales -->
+                    <field name="line_ids" nolabel="1">
+                        <tree editable="bottom" decoration-muted="not selected" decoration-success="selected and qty_to_purchase > 0">
+                            <field name="selected" widget="boolean_toggle"/>
+                            <field name="product_id" force_save="1" readonly="1"/>
+                            <field name="qty_needed" force_save="1" readonly="1" sum="Total Necesario"/>
+                            <field name="stock_general" force_save="1" readonly="1" sum="Total Stock General"
+                                   decoration-success="stock_general > 0"/>
+                            <field name="stock_project" force_save="1" readonly="1" sum="Total Stock Proyecto"
+                                   decoration-success="stock_project > 0"/>
+                            <field name="qty_to_purchase" sum="Total a Comprar"
+                                   decoration-danger="qty_to_purchase &lt;= 0"/>
+                            <field name="product_uom_id" force_save="1" readonly="1"/>
+                            <field name="supplier_id"
+                                   options="{'no_create': True}"
+                                   placeholder="Selecciona proveedor..."/>
+                            <field name="last_price" optional="show"/>
+                            <field name="currency_id" optional="hide" column_invisible="1"/>
+                        </tree>
+                    </field>
+
+                    <!-- Información adicional -->
+                    <div class="alert alert-info mt-3" role="alert">
+                        <h5><i class="fa fa-info-circle"/> Información</h5>
+                        <ul class="mb-0">
+                            <li><strong>Stock General:</strong> Material disponible en almacén general</li>
+                            <li><strong>Stock Proyecto:</strong> Material ya asignado a este proyecto</li>
+                            <li><strong>A Comprar:</strong> Cantidad sugerida = Necesario - Stock disponible</li>
+                            <li><strong>Último Precio:</strong> Precio histórico de compra a ese proveedor</li>
+                        </ul>
+                        <p class="mt-2 mb-0">
+                            <strong>💡 Tip:</strong> Puedes editar las cantidades y proveedores directamente en la tabla.
+                            El sistema generará una orden de compra por cada proveedor diferente.
+                        </p>
+                    </div>
+
+                </sheet>
+
+                <footer>
+                    <button name="action_add_lines_to_purchase"
+                            string="✓ Cargar Seleccionados"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

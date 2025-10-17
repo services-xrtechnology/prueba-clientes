@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista Form del Wizard - Calculadora de Precio -->
+    <record id="view_sale_order_component_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.component.wizard.form</field>
+        <field name="model">sale.order.component.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Calculadora de Precio">
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <span>🧮 Calculadora de Precio</span>
+                        </h1>
+                        <h3 style="color: #667eea; margin-top: 10px;">
+                            <field name="product_id" readonly="1" options="{'no_open': True}"/>
+                        </h3>
+                    </div>
+
+                    <group>
+                        <group string="💱 Tasa de Cambio">
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="order_currency_id" invisible="1"/>
+                            <label for="currency_rate" string="Tasa del Sistema"/>
+                            <div class="o_row">
+                                <span>1 <field name="order_currency_id" readonly="1" nolabel="1" class="oe_inline"/> = </span>
+                                <field name="currency_rate" nolabel="1" class="oe_inline" style="font-weight: bold; color: #3498db;"/>
+                                <span><field name="company_currency_id" readonly="1" nolabel="1" class="oe_inline"/></span>
+                                <button name="action_refresh_rate"
+                                        string="🔄 Actualizar"
+                                        type="object"
+                                        class="btn-sm btn-link"
+                                        title="Actualizar tasa desde el sistema"/>
+                            </div>
+                            <field name="rate_date"/>
+                        </group>
+
+                        <group string="💰 Configuración de Margen">
+                            <label for="profit_margin" string="Margen de Utilidad"/>
+                            <div class="o_row">
+                                <field name="profit_margin" class="oe_inline" nolabel="1"/>
+                                <span>%</span>
+                            </div>
+                        </group>
+                    </group>
+
+                    <separator string="📋 Seleccionar Componentes"/>
+                    <div class="alert alert-info" role="alert" style="margin: 10px 0;">
+                        <strong>💡 Información:</strong> Seleccione los productos componentes que conforman este producto final.
+                        El sistema calculará automáticamente los costos explotando las Listas de Materiales (BoM) de forma recursiva.
+                    </div>
+
+                    <!-- Tabla Simple de Componentes -->
+                    <field name="component_ids" nolabel="1">
+                        <tree editable="bottom" decoration-success="total_cost_usd &gt; 0">
+                            <field name="sequence" widget="handle"/>
+                            <field name="product_id"
+                                   required="1"
+                                   domain="['|', ('bom_ids', '!=', False), ('type', '=', 'product')]"
+                                   options="{'no_create': True}"/>
+                            <field name="bom_id" optional="show" readonly="1"/>
+                            <field name="quantity" required="1" sum="Total Cantidad"/>
+                            <field name="total_cost_dop" optional="show" readonly="1" sum="Total DOP"/>
+                            <field name="total_cost_usd" readonly="1" sum="Total USD"
+                                   widget="monetary"
+                                   options="{'currency_field': 'false'}"/>
+                            <field name="currency_rate" column_invisible="1"/>
+                        </tree>
+                    </field>
+
+                    <!-- Resumen Elegante -->
+                    <group class="oe_subtotal_footer oe_right" style="margin-top: 30px;">
+                        <div style="max-width: 450px; margin-left: auto; background: white; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #e2e8f0;">
+
+                            <!-- Header -->
+                            <div style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 18px 24px; text-align: center;">
+                                <div style="color: white; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: 0.95;">Resumen de Costos</div>
+                            </div>
+
+                            <!-- Cuerpo -->
+                            <div style="padding: 24px;">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 10px 0; color: #64748b; font-size: 13px;">
+                                            Costo Total
+                                        </td>
+                                        <td style="padding: 10px 0; text-align: right;">
+                                            <field name="total_cost_usd"
+                                                   nolabel="1"
+                                                   readonly="1"
+                                                   widget="monetary"
+                                                   options="{'currency_field': 'order_currency_id'}"
+                                                   style="font-size: 20px; font-weight: 700; color: #1e293b;"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px 0; color: #64748b; font-size: 13px; border-bottom: 1px solid #f1f5f9;">
+                                            Margen <field name="profit_margin" nolabel="1" readonly="1" class="oe_inline" style="color: #3b82f6; font-weight: 600;"/>%
+                                        </td>
+                                        <td style="padding: 10px 0; text-align: right; border-bottom: 1px solid #f1f5f9;">
+                                            <field name="margin_amount_usd"
+                                                   nolabel="1"
+                                                   readonly="1"
+                                                   widget="monetary"
+                                                   options="{'currency_field': 'order_currency_id'}"
+                                                   style="font-size: 20px; font-weight: 700; color: #64748b;"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 16px 0 8px 0; color: #1e293b; font-size: 15px; font-weight: 700;">
+                                            PRECIO FINAL
+                                        </td>
+                                        <td style="padding: 16px 0 8px 0; text-align: right;">
+                                            <field name="total_price_usd"
+                                                   nolabel="1"
+                                                   readonly="1"
+                                                   widget="monetary"
+                                                   options="{'currency_field': 'order_currency_id'}"
+                                                   style="font-size: 32px; font-weight: 800; color: #3b82f6;"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <!-- Footer Sutil -->
+                            <div style="background: #f8fafc; padding: 12px 24px; border-top: 1px solid #e2e8f0; text-align: center; color: #94a3b8; font-size: 11px;">
+                                Este precio se aplicará al confirmar
+                            </div>
+                        </div>
+                    </group>
+
+                    <div class="alert alert-success mt-3" role="alert" invisible="component_count == 0">
+                        <strong>✅ Componentes agregados:</strong>
+                        <field name="component_count" readonly="1" nolabel="1" class="oe_inline"/>
+                        <span> | Los costos se calculan automáticamente explotando las BoMs de forma recursiva.</span>
+                    </div>
+                </sheet>
+
+                <footer>
+                    <button name="action_apply_price"
+                            string="Aplicar Precio"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_cancel"
+                            string="Cancelar"
+                            type="object"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

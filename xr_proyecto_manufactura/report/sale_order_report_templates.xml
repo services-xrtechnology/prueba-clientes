@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Heredar el reporte estándar de cotización/orden de venta -->
+    <template id="report_saleorder_document_inherit" inherit_id="sale.report_saleorder_document">
+
+        <!-- Agregar descripción de la línea con imágenes -->
+        <xpath expr="//td[@name='td_name']/span[@t-field='line.name']" position="after">
+            <!-- Mostrar imágenes debajo del nombre del producto -->
+            <div t-if="line.image_1 or line.image_2" style="margin-top: 10px;">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <t t-if="line.image_1">
+                        <div style="text-align: center;">
+                            <img t-att-src="image_data_uri(line.image_1)"
+                                 style="max-width: 180px; max-height: 180px; border: 2px solid #dee2e6; border-radius: 6px; padding: 4px;"
+                                 alt="Imagen 1"/>
+                            <div style="color: #6c757d; font-size: 11px; margin-top: 4px;">Foto 1</div>
+                        </div>
+                    </t>
+                    <t t-if="line.image_2">
+                        <div style="text-align: center;">
+                            <img t-att-src="image_data_uri(line.image_2)"
+                                 style="max-width: 180px; max-height: 180px; border: 2px solid #dee2e6; border-radius: 6px; padding: 4px;"
+                                 alt="Imagen 2"/>
+                            <div style="color: #6c757d; font-size: 11px; margin-top: 4px;">Foto 2</div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+
+    </template>
+
+</odoo>

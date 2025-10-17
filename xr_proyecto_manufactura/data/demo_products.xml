@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ========== CATEGORÍA DE PRODUCTOS ========== -->
+        <record id="product_category_demo_textiles" model="product.category">
+            <field name="name">DEMO - Productos Textiles</field>
+        </record>
+
+        <!-- ========== MATERIAS PRIMAS ========== -->
+
+        <!-- Telas -->
+        <record id="product_tela_decorativa" model="product.product">
+            <field name="name">DEMO - Tela Decorativa Premium</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">680.0</field>
+            <field name="list_price">0.0</field>
+            <field name="uom_id" ref="uom.product_uom_meter"/>
+            <field name="uom_po_id" ref="uom.product_uom_meter"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+        <record id="product_tela_cruda" model="product.product">
+            <field name="name">DEMO - Tela Cruda</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">180.0</field>
+            <field name="uom_id" ref="uom.product_uom_meter"/>
+            <field name="uom_po_id" ref="uom.product_uom_meter"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+        <record id="product_tela_blackout" model="product.product">
+            <field name="name">DEMO - Tela Blackout</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">450.0</field>
+            <field name="uom_id" ref="uom.product_uom_meter"/>
+            <field name="uom_po_id" ref="uom.product_uom_meter"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+        <!-- Hilos y Accesorios -->
+        <record id="product_hilo_coser" model="product.product">
+            <field name="name">DEMO - Hilo de Coser</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">45.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+        <record id="product_hilo_bordado" model="product.product">
+            <field name="name">DEMO - Hilo Bordado Dorado</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">120.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+        <record id="product_cremallera" model="product.product">
+            <field name="name">DEMO - Cremallera Invisible 40cm</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">35.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+        <record id="product_relleno_fibra" model="product.product">
+            <field name="name">DEMO - Relleno Fibra Premium</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">120.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+        <record id="product_riel_aluminio" model="product.product">
+            <field name="name">DEMO - Riel Aluminio</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">380.0</field>
+            <field name="uom_id" ref="uom.product_uom_meter"/>
+            <field name="uom_po_id" ref="uom.product_uom_meter"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+        <record id="product_ganchos" model="product.product">
+            <field name="name">DEMO - Ganchos Plásticos</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product_category_demo_textiles"/>
+            <field name="standard_price">8.0</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

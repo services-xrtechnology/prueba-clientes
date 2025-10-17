@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramas de Flujo - Sistema de Proyectos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .diagram-section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .diagram-section h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 24px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        /* ESTILOS PARA FLOWCHART */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .flow-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            min-width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .flow-box.start {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+
+        .flow-box.process {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .flow-box.decision {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            min-width: 180px;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flow-box.end {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .flow-box.auto {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+        }
+
+        .flow-box h4 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .flow-box p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .arrow {
+            font-size: 32px;
+            color: #95a5a6;
+        }
+
+        .arrow-down:after {
+            content: "↓";
+            display: block;
+            font-size: 40px;
+            color: #3498db;
+        }
+
+        /* TIMELINE STYLE */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #3498db;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: calc(50% + 40px);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: calc(50% + 40px);
+        }
+
+        .timeline-content {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #3498db;
+            border: 4px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* PROCESO HORIZONTAL */
+        .horizontal-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        .h-step {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .h-step-box {
+            background: white;
+            border: 3px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .h-step-number {
+            background: #3498db;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .h-arrow {
+            font-size: 40px;
+            color: #3498db;
+            flex-shrink: 0;
+        }
+
+        /* SISTEMA DE MÓDULOS */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .module-card {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .module-card:hover {
+            border-color: #3498db;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .module-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .module-desc {
+            font-size: 13px;
+            color: #7f8c8d;
+            text-align: center;
+        }
+
+        /* ARQUITECTURA */
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .arch-layer {
+            background: white;
+            border: 2px solid #34495e;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .arch-layer h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+        }
+
+        .arch-items {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .arch-item {
+            background: #ecf0f1;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📊 Diagramas de Flujo</h1>
+        <p style="font-size: 18px; margin-top: 10px;">Sistema de Gestión de Proyectos de Manufactura</p>
+        <p style="font-size: 14px; color: #ecf0f1; margin-top: 10px;">ESCAR/ESMIRCA | Desarrollado por DOONET</p>
+    </div>
+
+    <!-- FLUJO 1: CREACIÓN DE PROYECTO -->
+    <div class="diagram-section">
+        <h2>🎯 Flujo 1: Creación Automática de Proyecto</h2>
+
+        <div class="flowchart">
+            <div class="flow-box start">
+                <h4>INICIO</h4>
+                <p>Usuario confirma<br/>Orden de Venta</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box auto">
+                <h4>AUTOMÁTICO</h4>
+                <p>Sistema crea Proyecto<br/>Código: PROY-0001</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box auto">
+                <h4>AUTOMÁTICO</h4>
+                <p>Crea Cuenta Analítica<br/>[PROY-0001] Cliente</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box auto">
+                <h4>AUTOMÁTICO</h4>
+                <p>Crea Ubicación de Almacén<br/>WH/Existencias/PROY-0001</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box end">
+                <h4>✅ RESULTADO</h4>
+                <p>Proyecto completo listo<br/>para operar</p>
+            </div>
+        </div>
+
+        <div style="background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; border-left: 4px solid #27ae60;">
+            <strong>⚡ Tiempo:</strong> 2 segundos | <strong>Clicks:</strong> 1 (Confirmar orden)
+        </div>
+    </div>
+
+    <!-- FLUJO 2: COMPRAS -->
+    <div class="diagram-section">
+        <h2>🛒 Flujo 2: Gestión de Compras</h2>
+
+        <div class="horizontal-flow">
+            <div class="h-step">
+                <div class="h-step-box">
+                    <div class="h-step-number">1</div>
+                    <strong>Crear Requisición</strong>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        Desde proyecto<br/>OC vacía
+                    </p>
+                </div>
+            </div>
+
+            <div class="h-arrow">→</div>
+
+            <div class="h-step">
+                <div class="h-step-box">
+                    <div class="h-step-number">2</div>
+                    <strong>Cargar Materiales</strong>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        Explosión de BoM<br/>Wizard inteligente
+                    </p>
+                </div>
+            </div>
+
+            <div class="h-arrow">→</div>
+
+            <div class="h-step">
+                <div class="h-step-box">
+                    <div class="h-step-number">3</div>
+                    <strong>Asignar Proveedor</strong>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        Pre-selección<br/>Precios históricos
+                    </p>
+                </div>
+            </div>
+
+            <div class="h-arrow">→</div>
+
+            <div class="h-step">
+                <div class="h-step-box">
+                    <div class="h-step-number">4</div>
+                    <strong>Confirmar</strong>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        Recepción a<br/>ubicación proyecto
+                    </p>
+                </div>
+            </div>
+
+            <div class="h-arrow">→</div>
+
+            <div class="h-step">
+                <div class="h-step-box" style="border-color: #27ae60; background: #e8f5e9;">
+                    <div class="h-step-number" style="background: #27ae60;">✓</div>
+                    <strong>Materiales</strong>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        En ubicación<br/>del proyecto
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLUJO 3: MANUFACTURA (2 PASOS) -->
+    <div class="diagram-section">
+        <h2>🏭 Flujo 3: Manufactura en 2 Pasos</h2>
+
+        <div class="flowchart">
+            <div class="flow-box start">
+                <h4>1. CREAR MANUFACTURA</h4>
+                <p>Desde proyecto<br/>Producto + Cantidad</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box process">
+                <h4>2. CONFIRMAR ORDEN</h4>
+                <p>Sistema genera picking<br/>de recolección automático</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+                <h4>3. ENCARGADO VALIDA</h4>
+                <p>Picking de recolección<br/>WH/PROY-0001 → Pre-Production</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box auto">
+                <h4>4. MATERIALES RESERVADOS</h4>
+                <p>En Pre-Production<br/>Listos para fabricar</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box process">
+                <h4>5. TALLER FABRICA</h4>
+                <p>Produce y valida<br/>Consume + Crea producto</p>
+            </div>
+
+            <div class="arrow-down"></div>
+
+            <div class="flow-box end" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
+                <h4>✅ 6. PRODUCTOS TERMINADOS</h4>
+                <p>Vuelven a ubicación<br/>WH/PROY-0001</p>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+            <div style="background: #fff3cd; padding: 15px; border-radius: 5px; border-left: 4px solid #f39c12;">
+                <strong>👤 Encargado Involucrado:</strong><br/>
+                Valida recolección de materiales (Paso 3)
+            </div>
+            <div style="background: #d1ecf1; padding: 15px; border-radius: 5px; border-left: 4px solid #17a2b8;">
+                <strong>💰 Costos Automáticos:</strong><br/>
+                Valorización y contabilidad analítica
+            </div>
+        </div>
+    </div>
+
+    <!-- FLUJO 4: TRAZABILIDAD -->
+    <div class="diagram-section">
+        <h2>🔍 Flujo 4: Trazabilidad Total</h2>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+                        color: white; padding: 30px; border-radius: 10px; display: inline-block;">
+                <h3 style="margin: 0; font-size: 28px;">PROYECTO PROY-0001</h3>
+                <p style="margin-top: 10px;">Hub Central - Todo Conectado</p>
+            </div>
+        </div>
+
+        <div class="module-grid">
+            <div class="module-card">
+                <div class="module-icon">🛒</div>
+                <div class="module-title">COMPRAS</div>
+                <div class="module-desc">
+                    • purchase.order<br/>
+                    • purchase.order.line<br/>
+                    → project_id asignado
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📦</div>
+                <div class="module-title">INVENTARIO</div>
+                <div class="module-desc">
+                    • stock.picking<br/>
+                    • stock.move<br/>
+                    • stock.quant<br/>
+                    → project_id asignado
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🏭</div>
+                <div class="module-title">MANUFACTURA</div>
+                <div class="module-desc">
+                    • mrp.production<br/>
+                    • mrp.workorder<br/>
+                    → project_id asignado
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🧾</div>
+                <div class="module-title">FACTURAS</div>
+                <div class="module-desc">
+                    • account.move<br/>
+                    • account.move.line<br/>
+                    → project_id + analítica
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">💵</div>
+                <div class="module-title">PAGOS</div>
+                <div class="module-desc">
+                    • account.payment<br/>
+                    → project_id asignado
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📍</div>
+                <div class="module-title">UBICACIÓN</div>
+                <div class="module-desc">
+                    • stock.location<br/>
+                    → Dedicada al proyecto
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; margin-top: 30px; text-align: center;">
+            <h3 style="color: #27ae60; margin-bottom: 10px;">✅ Resultado</h3>
+            <p style="font-size: 16px;">
+                <strong>TODO</strong> lo que pasa en el proyecto queda registrado con el proyecto.<br/>
+                Reportes precisos. Costos en tiempo real. Decisiones informadas.
+            </p>
+        </div>
+    </div>
+
+    <!-- ARQUITECTURA DEL SISTEMA -->
+    <div class="diagram-section">
+        <h2>🏗️ Arquitectura del Sistema</h2>
+
+        <div class="architecture">
+            <div class="arch-layer" style="border-color: #e74c3c;">
+                <h3>🎨 CAPA DE PRESENTACIÓN</h3>
+                <div class="arch-items">
+                    <span class="arch-item">Dashboard HTML</span>
+                    <span class="arch-item">Notebooks Organizados</span>
+                    <span class="arch-item">Smart Buttons</span>
+                    <span class="arch-item">Wizards Inteligentes</span>
+                </div>
+            </div>
+
+            <div class="arch-layer" style="border-color: #f39c12;">
+                <h3>⚙️ CAPA DE LÓGICA DE NEGOCIO</h3>
+                <div class="arch-items">
+                    <span class="arch-item">Cotizador con Componentes</span>
+                    <span class="arch-item">Explosión de BoM</span>
+                    <span class="arch-item">Cálculo de Costos</span>
+                    <span class="arch-item">Validaciones de Seguridad</span>
+                    <span class="arch-item">Propagación de Proyecto</span>
+                </div>
+            </div>
+
+            <div class="arch-layer" style="border-color: #3498db;">
+                <h3>💾 CAPA DE DATOS</h3>
+                <div class="arch-items">
+                    <span class="arch-item">project.project</span>
+                    <span class="arch-item">sale.order.line.component</span>
+                    <span class="arch-item">13+ Modelos Extendidos</span>
+                    <span class="arch-item">Secuencias</span>
+                    <span class="arch-item">Relaciones Bidireccionales</span>
+                </div>
+            </div>
+
+            <div class="arch-layer" style="border-color: #27ae60;">
+                <h3>🔧 INTEGRACIONES ODOO</h3>
+                <div class="arch-items">
+                    <span class="arch-item">sale_management</span>
+                    <span class="arch-item">mrp</span>
+                    <span class="arch-item">stock + stock_account</span>
+                    <span class="arch-item">purchase</span>
+                    <span class="arch-item">project + sale_project</span>
+                    <span class="arch-item">account + analytic</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAPA CONCEPTUAL -->
+    <div class="diagram-section">
+        <h2>🗺️ Mapa Conceptual: El Proyecto como Centro</h2>
+
+        <div style="position: relative; padding: 50px; background: #f8f9fa; border-radius: 10px;">
+
+            <!-- Centro: Proyecto -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+                        color: white; padding: 30px; border-radius: 50%; width: 200px; height: 200px;
+                        display: flex; flex-direction: column; align-items: center; justify-content: center;
+                        box-shadow: 0 8px 16px rgba(0,0,0,0.2); z-index: 10;">
+                <div style="font-size: 48px;">🎯</div>
+                <div style="font-size: 20px; font-weight: bold; margin-top: 10px;">PROYECTO</div>
+                <div style="font-size: 14px;">PROY-0001</div>
+            </div>
+
+            <!-- Módulos alrededor -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
+
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; border: 2px solid #3498db;">
+                    <div style="font-size: 32px;">💰</div>
+                    <strong>Ventas</strong>
+                    <p style="font-size: 12px; color: #666; margin-top: 5px;">Orden origen</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; border: 2px solid #3498db;">
+                    <div style="font-size: 32px;">🛒</div>
+                    <strong>Compras</strong>
+                    <p style="font-size: 12px; color: #666; margin-top: 5px;">Materiales</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; border: 2px solid #3498db;">
+                    <div style="font-size: 32px;">📦</div>
+                    <strong>Inventario</strong>
+                    <p style="font-size: 12px; color: #666; margin-top: 5px;">Ubicación dedicada</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; border: 2px solid #3498db;">
+                    <div style="font-size: 32px;">🏭</div>
+                    <strong>Manufactura</strong>
+                    <p style="font-size: 12px; color: #666; margin-top: 5px;">Producción</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; border: 2px solid #3498db;">
+                    <div style="font-size: 32px;">🧾</div>
+                    <strong>Facturas</strong>
+                    <p style="font-size: 12px; color: #666; margin-top: 5px;">Cliente y proveedor</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 8px; border: 2px solid #3498db;">
+                    <div style="font-size: 32px;">💵</div>
+                    <strong>Pagos</strong>
+                    <p style="font-size: 12px; color: #666; margin-top: 5px;">Cobros y pagos</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div style="background: #d1ecf1; padding: 15px; border-radius: 5px; margin-top: 20px; border-left: 4px solid #17a2b8; text-align: center;">
+            <strong>🎯 Concepto Clave:</strong> El Proyecto es el corazón que conecta TODO
+        </div>
+    </div>
+
+    <!-- VALIDACIONES DE SEGURIDAD -->
+    <div class="diagram-section">
+        <h2>🔒 Sistema de Validaciones</h2>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+
+            <!-- Escenario Correcto -->
+            <div>
+                <h3 style="color: #27ae60; text-align: center;">✅ PERMITIDO</h3>
+                <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; border: 2px solid #27ae60;">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <div style="background: white; padding: 15px; border-radius: 5px; margin-bottom: 10px;">
+                            <strong>Orden de Manufactura</strong><br/>
+                            project_id = <span style="color: #3498db;">PROY-0001</span>
+                        </div>
+                        <div style="font-size: 24px;">↓</div>
+                        <div style="background: white; padding: 15px; border-radius: 5px; margin-top: 10px;">
+                            <strong>Ubicación Material</strong><br/>
+                            project_id = <span style="color: #3498db;">PROY-0001</span>
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #27ae60; color: white; border-radius: 5px; font-weight: bold;">
+                        ✓ PROYECTO COINCIDE
+                    </div>
+                </div>
+            </div>
+
+            <!-- Escenario Bloqueado -->
+            <div>
+                <h3 style="color: #e74c3c; text-align: center;">❌ BLOQUEADO</h3>
+                <div style="background: #f8d7da; padding: 20px; border-radius: 8px; border: 2px solid #e74c3c;">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <div style="background: white; padding: 15px; border-radius: 5px; margin-bottom: 10px;">
+                            <strong>Orden de Manufactura</strong><br/>
+                            project_id = <span style="color: #3498db;">PROY-0002</span>
+                        </div>
+                        <div style="font-size: 24px;">↓</div>
+                        <div style="background: white; padding: 15px; border-radius: 5px; margin-top: 10px;">
+                            <strong>Ubicación Material</strong><br/>
+                            project_id = <span style="color: #e74c3c;">PROY-0001</span>
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #e74c3c; color: white; border-radius: 5px; font-weight: bold;">
+                        ⚠️ NO PUEDES USAR MATERIAL<br/>DE OTRO PROYECTO
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RESULTADOS CUANTIFICABLES -->
+    <div class="diagram-section">
+        <h2>📈 Resultados Cuantificables</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center;">
+
+            <div style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; padding: 30px; border-radius: 10px;">
+                <div style="font-size: 56px; font-weight: bold;">13+</div>
+                <div style="font-size: 16px; margin-top: 10px;">Modelos con<br/>project_id</div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%); color: white; padding: 30px; border-radius: 10px;">
+                <div style="font-size: 56px; font-weight: bold;">20+</div>
+                <div style="font-size: 16px; margin-top: 10px;">Vistas<br/>Personalizadas</div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); color: white; padding: 30px; border-radius: 10px;">
+                <div style="font-size: 56px; font-weight: bold;">6</div>
+                <div style="font-size: 16px; margin-top: 10px;">Wizards<br/>Inteligentes</div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; padding: 30px; border-radius: 10px;">
+                <div style="font-size: 56px; font-weight: bold;">100%</div>
+                <div style="font-size: 16px; margin-top: 10px;">Trazabilidad<br/>Completa</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <div style="font-size: 32px; color: #3498db; font-weight: bold; margin-bottom: 10px;">DOONET</div>
+        <div style="font-size: 18px; color: #2c3e50; margin-bottom: 20px;">Transformando empresas con Odoo</div>
+        <div style="color: #7f8c8d;">
+            <strong>Módulo:</strong> XR Proyecto Manufactura v2.0.0<br/>
+            <strong>Plataforma:</strong> Odoo 17 Enterprise<br/>
+            <strong>Cliente:</strong> ESCAR / ESMIRCA<br/>
+            <strong>Fecha:</strong> Octubre 2025
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

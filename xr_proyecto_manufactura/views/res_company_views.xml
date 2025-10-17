@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Heredar vista de configuración de compañía -->
+    <record id="view_company_form_inherit_project_config" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.project.config</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Agregar nuevo notebook al final -->
+            <xpath expr="//notebook" position="inside">
+                <page string="⚙️ Configuración Proyecto" name="project_config_tab">
+                    <group>
+                        <group string="Almacén e Inventario">
+                            <field name="warehouse_project_id"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   placeholder="Selecciona el almacén para ubicaciones de proyectos..."/>
+                            <div class="text-muted" colspan="2">
+                                Cuando se confirme una orden de venta, se creará automáticamente
+                                una ubicación interna en este almacén para el nuevo proyecto
+                                (ej: WH/Stock/PROY-0001)
+                            </div>
+                        </group>
+
+                        <group string="Contabilidad Analítica">
+                            <field name="analytic_plan_id"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   placeholder="Selecciona el plan analítico..."/>
+                            <div class="text-muted" colspan="2">
+                                Plan analítico donde se crearán las cuentas analíticas para
+                                tracking financiero de cada proyecto (costos e ingresos)
+                            </div>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Compras">
+                            <field name="default_supplier_project_id"
+                                   options="{'no_create': True}"
+                                   placeholder="Selecciona proveedor por defecto..."/>
+                            <div class="text-muted" colspan="2">
+                                Proveedor que se asignará automáticamente al crear requisiciones
+                                desde proyectos. El usuario puede cambiarlo después.
+                            </div>
+                        </group>
+                    </group>
+
+                    <separator string="Información"/>
+                    <div class="alert alert-info" role="alert">
+                        <h4 class="alert-heading">
+                            <i class="fa fa-info-circle"/> ¿Cómo funciona?
+                        </h4>
+                        <p>
+                            Al confirmar una orden de venta, el sistema automáticamente creará:
+                        </p>
+                        <ul>
+                            <li><strong>Proyecto</strong> con código secuencial (PROY-0001, PROY-0002...)</li>
+                            <li><strong>Cuenta Analítica</strong> en el plan configurado arriba</li>
+                            <li><strong>Ubicación de Almacén</strong> dedicada en el almacén seleccionado</li>
+                        </ul>
+                        <p class="mb-0">
+                            Todos los movimientos de inventario, compras, producción y contabilidad
+                            quedarán vinculados al proyecto para trazabilidad completa.
+                        </p>
+                    </div>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
